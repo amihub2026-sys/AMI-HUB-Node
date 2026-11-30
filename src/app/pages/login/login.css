@@ -354,3 +354,18 @@
 .login-bg.modal-mode .side-wrapper {
   display: none;
 }
+/* GOOGLE LOGIN */
+
+.google-login-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.google-login-wrapper > div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
