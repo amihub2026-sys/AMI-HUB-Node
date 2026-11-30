@@ -194,30 +194,22 @@
 
     </div>
 
-    <!-- GOOGLE LOGIN -->
-    <div
-      class="divider"
-      *ngIf="userLoginMethod !== 'admin' && !modalMode"
-    >
-      OR
-    </div>
+    
+  <!-- GOOGLE LOGIN -->
 
-    <button
-      type="button"
-      class="social google"
-      (click)="googleLogin()"
-      *ngIf="userLoginMethod !== 'admin' && !modalMode"
-    >
-      <img
-        src="assets/icons/google.png"
-        alt=""
-        width="20"
-        height="20"
-        style="width: 20px; height: 20px; object-fit: contain;"
-      >
+<div
+  class="divider"
+  *ngIf="userLoginMethod !== 'admin' && !modalMode"
+>
+  OR
+</div>
 
-      <span>Continue with Google</span>
-    </button>
+<div
+  class="google-login-wrapper"
+  *ngIf="userLoginMethod !== 'admin' && !modalMode"
+>
+  <div #googleButton></div>
+</div>
 
   </div>
 

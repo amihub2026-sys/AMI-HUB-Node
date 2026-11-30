@@ -9,28 +9,32 @@ export class AuthService {
 
   private apiUrl = `${environment.apiUrl}/auth`;
 
-
   constructor(
     private http: HttpClient
   ) {}
 
+  // ==========================================
+  // EMAIL / USERNAME / PASSWORD LOGIN
+  // ==========================================
 
- login(data:any) {
+  login(data: any) {
 
-  console.log("LOGIN DATA SENT:", data);
+    return this.http.post(
+      `${this.apiUrl}/login`,
+      {
+        identifier: data.identifier,
+        password: data.password
+      }
+    );
 
-  return this.http.post(
-    `${this.apiUrl}/login`,
-    {
-      identifier: data.identifier,
-      password: data.password
-    }
-  );
-
-}
+  }
 
 
-  register(data:any) {
+  // ==========================================
+  // USER REGISTRATION
+  // ==========================================
+
+  register(data: any) {
 
     return this.http.post(
       `${this.apiUrl}/register`,
@@ -40,67 +44,133 @@ export class AuthService {
   }
 
 
-  saveSession(response:any){
+  // ==========================================
+  // GOOGLE LOGIN - NEW
+  // ==========================================
 
-  console.log("SAVE SESSION RESPONSE:", response);
+  googleLogin(idToken: string) {
 
-
-  const token = response.token;
-  const user = response.user;
-
-
-  if(token){
-
-    localStorage.setItem(
-      'token',
-      token
-    );
-
-    localStorage.setItem(
-      'userToken',
-      token
+    return this.http.post(
+      `${this.apiUrl}/google-login`,
+      {
+        idToken: idToken
+      }
     );
 
   }
 
 
-  if(user){
+  // ==========================================
+  // MOBILE OTP SEND
+  // ==========================================
 
-    localStorage.setItem(
-      'user',
-      JSON.stringify(user)
-    );
+  sendOtp(mobile: string) {
 
-
-    localStorage.setItem(
-      'userId',
-      user._id
+    return this.http.post(
+      `${this.apiUrl}/send-otp`,
+      {
+        mobile
+      }
     );
 
   }
 
 
-  console.log(
-    "TOKEN SAVED:",
-    localStorage.getItem('token')
-  );
+  // ==========================================
+  // MOBILE OTP VERIFY
+  // ==========================================
 
-  console.log(
-    "USER ID SAVED:",
-    localStorage.getItem('userId')
-  );
+  verifyOtp(
+    mobile: string,
+    otp: string
+  ) {
 
-}
+    return this.http.post(
+      `${this.apiUrl}/verify-otp`,
+      {
+        mobile,
+        otp
+      }
+    );
 
+  }
+
+
+  // ==========================================
+  // SAVE USER SESSION
+  // ==========================================
+
+  saveSession(response: any) {
+
+    const token = response.token;
+    const user = response.user;
+
+    if (token) {
+
+      localStorage.setItem(
+        'token',
+        token
+      );
+
+      localStorage.setItem(
+        'userToken',
+        token
+      );
+
+    }
+
+    if (user) {
+
+      localStorage.setItem(
+        'user',
+        JSON.stringify(user)
+      );
+
+      localStorage.setItem(
+        'userId',
+        user._id
+      );
+
+      localStorage.setItem(
+        'userName',
+        user.fullName || ''
+      );
+
+      localStorage.setItem(
+        'userEmail',
+        user.email || ''
+      );
+
+      localStorage.setItem(
+        'userTypeId',
+        String(user.usertypeid || '')
+      );
+
+    }
+
+  }
+
+
+  // ==========================================
+  // LOGOUT
+  // ==========================================
 
   logout() {
 
     localStorage.removeItem('token');
+    localStorage.removeItem('userToken');
     localStorage.removeItem('user');
     localStorage.removeItem('userId');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userTypeId');
 
   }
 
+
+  // ==========================================
+  // GET TOKEN
+  // ==========================================
 
   getToken() {
 
@@ -109,38 +179,14 @@ export class AuthService {
   }
 
 
+  // ==========================================
+  // CHECK LOGIN
+  // ==========================================
+
   isLoggedIn() {
 
     return !!this.getToken();
 
   }
-
-  sendOtp(mobile:string){
-
- return this.http.post(
-   `${this.apiUrl}/send-otp`,
-   {
-     mobile
-   }
- );
-
-}
-
-
-
-verifyOtp(
- mobile:string,
- otp:string
-){
-
- return this.http.post(
-   `${this.apiUrl}/verify-otp`,
-   {
-     mobile,
-     otp
-   }
- );
-
-}
 
 }
