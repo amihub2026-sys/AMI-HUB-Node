@@ -9,6 +9,7 @@ import { environment } from '../../../environments/environment';
 import { SnackbarService } from '../../services/snackbar.service';
 import { Login } from '../login/login';
 import { ApiService } from '../../services/api.service';
+
 @Component({
   selector: 'app-post-view',
   standalone: true,
@@ -228,6 +229,7 @@ private loadCurrentUser(): void {
     const total = ratings.reduce((sum: number, value: number) => sum + value, 0);
     this.averageRating.set(Math.round(total / ratings.length));
   }
+  
 async removePost(): Promise<void> {
   const post = this.postData();
 
@@ -295,6 +297,7 @@ toggleReviews(): void {
 toggleDescription(): void {
   this.showFullDescription = !this.showFullDescription;
 }
+
 async loadReviews(): Promise<void> {
   this.isReviewsLoading.set(false);
   this.reviews.set([]);
@@ -1206,6 +1209,7 @@ goBack(): void {
   } else {
     this.router.navigate(['/']);
   }
+
 }
 onModalLoginSuccess(user: any): void {
 
