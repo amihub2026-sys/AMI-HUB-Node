@@ -1,18 +1,26 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PostViewComponent } from './post-view';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { PostView } from '.src/pages/post-view';
-
-describe('PostView', () => {
-  let component: PostView;
-  let fixture: ComponentFixture<PostView>;
+describe('PostViewComponent', () => {
+  let component: PostViewComponent;
+  let fixture: ComponentFixture<PostViewComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PostView],
+      imports: [PostViewComponent],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PostView);
+    fixture = TestBed.createComponent(PostViewComponent);
     component = fixture.componentInstance;
+
     await fixture.whenStable();
   });
 

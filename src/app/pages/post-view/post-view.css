@@ -1265,3 +1265,51 @@ object-fit:contain;
   .popup-next { right: 4px; }
   .popup-thumbnail { width: 50px; height: 45px; }
 }
+.back-btn {
+  width: 58px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #2563eb;
+  font-size: 46px;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+.back-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #1745a3;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0 0 12px 0;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.back-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.back-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.back-btn:active {
+  transform: scale(0.90);
+}
