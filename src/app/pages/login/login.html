@@ -44,60 +44,145 @@
     </div>
 
     <!-- MOBILE OTP LOGIN -->
-    <div *ngIf="userLoginMethod === 'mobileOtp'">
+ <!-- MOBILE OTP LOGIN -->
 
-      <div class="input-group">
-        <input
-          type="tel"
-          inputmode="numeric"
-          autocomplete="tel-national"
-          aria-label="Mobile number"
-          placeholder="Enter 10-digit mobile number"
-          maxlength="10"
-          [(ngModel)]="mobile"
-        >
-      </div>
+<div *ngIf="userLoginMethod === 'mobileOtp'">
 
-      <button
-        type="button"
-        class="otp-btn"
-        (click)="sendMobileOtp()"
-        [disabled]="isSendingOtp || otpSent"
-      >
-        {{
-          isSendingOtp
-            ? 'Sending OTP...'
-            : otpSent
-              ? 'OTP Sent'
-              : 'Send OTP'
-        }}
-      </button>
+  <div class="input-group">
 
-      <div *ngIf="otpSent" class="otp-section">
+    <input
+      type="tel"
+      inputmode="numeric"
+      autocomplete="tel-national"
+      aria-label="Mobile number"
+      placeholder="Enter 10-digit mobile number"
+      maxlength="10"
+      [(ngModel)]="mobile"
+      [readonly]="otpSent || isSendingOtp || isVerifyingOtp"
+    >
 
-        <div class="input-group">
-          <input
-            type="text"
-            inputmode="numeric"
-            autocomplete="one-time-code"
-            aria-label="Verification code"
-            placeholder="Enter 6-digit OTP"
-            maxlength="6"
-            [(ngModel)]="otp"
-          >
-        </div>
+  </div>
 
-        <button
-          type="button"
-          class="submit-btn"
-          (click)="verifyMobileOtp()"
-        >
-          Verify &amp; Sign In
-        </button>
+  <!-- SEND OTP BUTTON -->
 
-      </div>
+  <button
+    *ngIf="!otpSent"
+    type="button"
+    class="otp-btn"
+    (click)="sendMobileOtp()"
+    [disabled]="
+      isSendingOtp ||
+      isVerifyingOtp ||
+      mobile.length !== 10 ||
+      resendCountdown > 0
+    "
+  >
+
+    {{
+      isSendingOtp
+        ? 'Sending OTP...'
+        : resendCountdown > 0
+          ? 'Try again in ' + formattedCountdown
+          : 'Send OTP'
+    }}
+
+  </button>
+
+  <!-- OTP VERIFICATION SECTION -->
+
+  <div *ngIf="otpSent" class="otp-section">
+
+    <div class="otp-success-info">
+
+      OTP sent to +91 {{ mobile }}
+
     </div>
 
+    <button
+      type="button"
+      class="change-mobile-btn"
+      (click)="changeMobileNumber()"
+      [disabled]="isSendingOtp || isVerifyingOtp"
+    >
+
+      Change mobile number
+
+    </button>
+
+    <div class="input-group">
+
+      <input
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        aria-label="Verification code"
+        placeholder="Enter 6-digit OTP"
+        maxlength="6"
+        [(ngModel)]="otp"
+        [readonly]="isVerifyingOtp || isSendingOtp"
+      >
+
+    </div>
+
+    <button
+      type="button"
+      class="submit-btn"
+      (click)="verifyMobileOtp()"
+      [disabled]="
+        isVerifyingOtp ||
+        isSendingOtp ||
+        otp.length !== 6
+      "
+    >
+
+      {{
+        isVerifyingOtp
+          ? 'Verifying OTP...'
+          : 'Verify & Sign In'
+      }}
+
+    </button>
+
+    <!-- RESEND OTP -->
+
+    <div class="resend-otp-wrapper">
+
+      <span>Didn't receive OTP?</span>
+
+      <span
+        class="otp-countdown"
+        *ngIf="resendCountdown > 0"
+      >
+
+        Resend in {{ formattedCountdown }}
+
+      </span>
+
+      <button
+        *ngIf="resendCountdown === 0"
+        type="button"
+        class="resend-otp-btn"
+        (click)="sendMobileOtp()"
+        [disabled]="isSendingOtp || isVerifyingOtp"
+      >
+
+        {{
+          isSendingOtp
+            ? 'Sending...'
+            : 'Resend OTP'
+        }}
+
+      </button>
+
+    </div>
+
+    <p class="otp-expiry-info">
+      OTP is valid for up to 5 minutes.
+    </p>
+
+  </div>
+
+</div>
     <!-- EMAIL / PASSWORD LOGIN -->
     <div *ngIf="userLoginMethod === 'username'">
 

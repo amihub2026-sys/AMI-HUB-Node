@@ -619,40 +619,49 @@ class="fas fa-check-circle">
 
 </div>
 
-      <!-- LOCATION -->
-      <div
-        class="location-card"
-        *ngIf="postData()?.displayAddress || postData()?.locationText"
-      >
+    
+  <!-- LOCATION -->
 
-        <h3>Posted in</h3>
+<div
+  class="location-card"
+  *ngIf="postData()?.displayAddress || postData()?.locationText"
+>
 
-        <p>
-          <i class="fas fa-map-marker-alt"></i>
-          {{ postData()?.displayAddress || postData()?.locationText }}
-        </p>
+  <h3>Posted in</h3>
 
-        <div
-          class="map-wrapper"
-          *ngIf="hasCoordinates()"
-        >
-          <iframe
-            [src]="mapEmbedUrl()"
-            class="posted-map"
-            loading="lazy"
-          ></iframe>
-        </div>
+  <p>
+    <i class="fas fa-map-marker-alt"></i>
 
-        <button
-          type="button"
-          class="map-button"
-          (click)="openMap()"
-        >
-          <i class="fas fa-map-marked-alt"></i>
-          View on Google Map
-        </button>
+    {{ postData()?.displayAddress || postData()?.locationText }}
+  </p>
 
-      </div>
+  <!-- STABLE MAP URL -->
+
+  <div
+    class="map-wrapper"
+    *ngIf="hasCoordinates()"
+  >
+
+    <iframe
+      *ngIf="safeMapUrl"
+      [src]="safeMapUrl"
+      class="posted-map"
+      loading="lazy"
+      title="Post location"
+    ></iframe>
+
+  </div>
+
+  <button
+    type="button"
+    class="map-button"
+    (click)="openMap()"
+  >
+    <i class="fas fa-map-marked-alt"></i>
+    View on Google Map
+  </button>
+
+</div>
 
     </aside>
 
