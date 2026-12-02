@@ -21,6 +21,7 @@
 
 <!-- JUSTDIAL STYLE HOMEPAGE AD BANNER -->
 <section
+  id="home-section-featured"
   class="jd-hero-section"
   *ngIf="heroSliders.length || portraitFeaturedAds.length"
 >
@@ -87,12 +88,12 @@
       class="jd-portrait-list"
       *ngIf="portraitFeaturedAds.length"
     >
-      <button
-        type="button"
-        class="jd-portrait-ad"
-        *ngFor="let ad of portraitFeaturedAds"
-        (click)="openDetails(ad)"
-      >
+    <button
+  type="button"
+  class="jd-portrait-ad"
+  *ngFor="let ad of portraitFeaturedAds"
+  (click)="openDetails(ad, 'featured')"
+>
         <img
           [src]="getPortraitFeaturedImage(ad)"
           [alt]="ad.title || 'Featured advertisement'"
@@ -454,7 +455,10 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
   </section>
 
   <!-- TRENDING NEAR YOU -->
-   <section class="trending">
+<section
+  id="home-section-services"
+  class="trending"
+>
     <div class="section-head">
       <h2>Service</h2>
       <a class="section-link" (click)="goToServices()">
@@ -477,10 +481,10 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
       (mouseleave)="startTrendingAutoScroll()"
     >
       <div class="trending-row">
-        <div
+<div
   class="featured-card trending-card"
-*ngFor="let post of getVisibleTrendingPosts().slice(0,4)"
-  (click)="openDetails(post)"
+  *ngFor="let post of getVisibleTrendingPosts().slice(0,4)"
+  (click)="openDetails(post, 'services')"
 >
 
   <!-- IMAGE -->
@@ -561,7 +565,10 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
 
 
   <!-- NEW PRODUCTS -->
-  <section class="featured-deals">
+<section
+  id="home-section-products"
+  class="featured-deals"
+>
     <div class="section-head">
       <h2> Products</h2>
      <a class="section-link" (click)="goToProduct()">
@@ -578,7 +585,11 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
     </div>
 
     <div class="deals-grid" *ngIf="latestProducts().length > 0">
-      <div class="featured-card"   *ngFor="let post of latestProducts().slice(0,4)" (click)="openDetails(post)">
+<div
+  class="featured-card"
+  *ngFor="let post of latestProducts().slice(0,4)"
+  (click)="openDetails(post, 'products')"
+>
         <div class="deal-tag">New</div>
   <!-- IMAGE -->
   <div class="card-image">
