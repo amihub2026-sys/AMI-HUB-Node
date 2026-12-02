@@ -137,13 +137,14 @@
 
       <!-- CARD -->
 
-      <div
-        class="featured-card result-card"
-        *ngFor="
-  let item of displayedPosts();
-  trackBy: trackByPostId
-"
-        (click)="openDetails(item)">
+  <div
+  class="featured-card result-card"
+  *ngFor="
+    let item of displayedPosts();
+    trackBy: trackByPostId
+  "
+  [attr.id]="'product-card-' + (item._id || item.postid)"
+  (click)="openDetails(item)">
 
         <!-- IMAGE -->
 

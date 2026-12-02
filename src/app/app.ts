@@ -153,39 +153,47 @@ private searchSuggestionsRequest?: Subscription;
       });
     }
 
-    this.router.events.subscribe((event) => {
-      if (event instanceof NavigationStart) {
-        this.isRouteLoading = true;
-        this.cdr.detectChanges();
-      }
+   this.router.events.subscribe((event) => {
 
-      if (event instanceof NavigationEnd) {
-        this.showProfileMenu = false;
+  if (event instanceof NavigationStart) {
 
-        this.currentUrl =
-          event.urlAfterRedirects ||
-          event.url ||
-          this.router.url;
+    this.isRouteLoading = true;
 
-        this.isLoggedIn().then((status) => {
-          this.isLoggedInUser = status;
-          this.cdr.detectChanges();
-        });
+    this.cdr.detectChanges();
 
-        if (this.isBrowser()) {
-          setTimeout(() => {
-            window.scrollTo(0, 0);
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
-          }, 0);
-        }
+  }
 
-        setTimeout(() => {
-          this.isRouteLoading = false;
-          this.cdr.detectChanges();
-        }, 300);
-      }
+  if (event instanceof NavigationEnd) {
+
+    this.showProfileMenu = false;
+
+    this.currentUrl =
+      event.urlAfterRedirects ||
+      event.url ||
+      this.router.url;
+
+    this.isLoggedIn().then((status) => {
+
+      this.isLoggedInUser = status;
+
+      this.cdr.detectChanges();
+
     });
+
+    // Scroll restoration is handled by Angular Router.
+    // Do not force the scroll position to zero.
+
+    setTimeout(() => {
+
+      this.isRouteLoading = false;
+
+      this.cdr.detectChanges();
+
+    }, 300);
+
+  }
+
+});
 
     await this.loadSavedLocation();
 

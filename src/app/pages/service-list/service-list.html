@@ -131,14 +131,16 @@
     "
   >
 
-    <article
-      class="service-result-card"
-      *ngFor="
-        let service of filteredServices;
-        trackBy: trackByService
-      "
-      (click)="openServiceDetails(service)"
-    >
+ <article
+  class="service-result-card"
+  *ngFor="
+    let service of filteredServices;
+    trackBy: trackByService
+  "
+  [attr.id]="'service-card-' + 
+    (service._id || service.postid || service.id)"
+  (click)="openServiceDetails(service)"
+>
 
       <!-- SERVICE IMAGE -->
  <div class="service-card-image">
@@ -243,16 +245,16 @@
           </div>
 
 
-          <button
-            type="button"
-            class="service-view-button"
-            (click)="
-              openServiceDetails(service);
-              $event.stopPropagation()
-            "
-          >
-            View Details
-          </button>
+        <button
+  type="button"
+  class="service-view-button"
+  (click)="
+    $event.stopPropagation();
+    openServiceDetails(service)
+  "
+>
+  View Details
+</button>
 
         </div>
 

@@ -369,3 +369,91 @@
   display: flex;
   justify-content: center;
 }
+/* ==========================================
+   MOBILE OTP VERIFICATION - 2FACTOR
+========================================== */
+
+.login-bg .otp-success-info {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.login-bg .change-mobile-btn {
+  display: block;
+  margin: 0 auto 18px;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #163fb9;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-bg .change-mobile-btn:hover {
+  text-decoration: underline;
+}
+
+.login-bg .resend-otp-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+  color: #6e7c92;
+  font-size: 12px;
+}
+
+.login-bg .resend-otp-btn {
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #163fb9;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-bg .resend-otp-btn:hover {
+  text-decoration: underline;
+}
+
+.login-bg .otp-countdown {
+  color: #163fb9;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.login-bg .otp-expiry-info {
+  margin: 10px 0 0;
+  color: #8a96aa;
+  font-size: 11px;
+  text-align: center;
+}
+
+.login-bg .input-group input[readonly] {
+  background: #f1f4fa;
+  color: #64748b;
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+
+  .login-bg .otp-success-info {
+    font-size: 12px;
+  }
+
+  .login-bg .resend-otp-wrapper {
+    font-size: 11px;
+  }
+
+}

@@ -46,9 +46,17 @@ export class Login implements OnInit, OnDestroy {
   newPassword = '';
   otp = '';
 
-  otpSent = false;
-  isSendingOtp = false;
-  showPasswordSet = false;
+otpSent = false;
+isSendingOtp = false;
+isVerifyingOtp = false;
+showPasswordSet = false;
+
+resendCountdown = 0;
+
+private mobileOtpTimer:
+  ReturnType<typeof setInterval> | undefined;
+
+private resendAvailableAt = 0;
 
   adminUsername = '';
   adminPassword = '';
@@ -395,71 +403,83 @@ export class Login implements OnInit, OnDestroy {
   // ==========================================
   // COMPONENT CLEANUP
   // ==========================================
+ngOnDestroy() {
 
-  ngOnDestroy() {
+  this.destroyed = true;
 
-    this.destroyed = true;
+  clearTimeout(
+    this.googleButtonTimer
+  );
 
-    clearTimeout(
-      this.googleButtonTimer
-    );
+  clearInterval(
+    this.timer
+  );
 
-    clearInterval(
-      this.timer
-    );
+  this.stopMobileOtpTimer();
 
-  }
+}
+  
 
 
   // ==========================================
   // SELECT LOGIN METHOD
   // ==========================================
 
-  selectUserLogin(
+selectUserLogin(
 
-    method:
-      'emailOtp' |
-      'mobileOtp' |
-      'username' |
-      'admin'
+  method:
+    'emailOtp' |
+    'mobileOtp' |
+    'username' |
+    'admin'
 
+) {
+
+  if (
+    this.isSendingOtp ||
+    this.isVerifyingOtp
   ) {
-
-    this.userLoginMethod = method;
-
-    this.resetFields();
-
+    return;
   }
+
+  this.userLoginMethod = method;
+
+  this.resetFields();
+
+}
 
 
   // ==========================================
   // RESET LOGIN FIELDS
   // ==========================================
 
-  resetFields() {
+resetFields() {
 
-    this.mobile = '';
-    this.email = '';
-    this.password = '';
-    this.newPassword = '';
-    this.otp = '';
+  this.mobile = '';
+  this.email = '';
+  this.password = '';
+  this.newPassword = '';
+  this.otp = '';
 
-    this.otpSent = false;
+  this.otpSent = false;
 
-    this.showPasswordSet = false;
+  this.isSendingOtp = false;
+  this.isVerifyingOtp = false;
 
-    this.adminUsername = '';
-    this.adminPassword = '';
+  this.showPasswordSet = false;
 
-    this.showPassword = false;
+  this.adminUsername = '';
+  this.adminPassword = '';
 
-    this.showNewPassword = false;
+  this.showPassword = false;
+  this.showNewPassword = false;
+  this.showAdminPassword = false;
 
-    this.showAdminPassword = false;
+  clearInterval(this.timer);
 
-    clearInterval(this.timer);
+  this.stopMobileOtpTimer();
 
-  }
+}
 
 
   // ==========================================
@@ -779,194 +799,238 @@ export class Login implements OnInit, OnDestroy {
   }
 
 
-  // ==========================================
-  // SEND MOBILE OTP
-  // ==========================================
+ // ==========================================
+// SEND MOBILE OTP - 2FACTOR
+// ==========================================
 
-  sendMobileOtp(): void {
+sendMobileOtp(): void {
 
-    if (
-      this.isSendingOtp ||
-      this.otpSent
-    ) {
+  if (
+    this.destroyed ||
+    this.isSendingOtp ||
+    this.isVerifyingOtp ||
+    this.resendCountdown > 0
+  ) {
+    return;
+  }
 
-      return;
+  const phone = this.mobile.trim();
 
-    }
+  if (!/^[6-9]\d{9}$/.test(phone)) {
 
+    this.showAlert(
+      'Enter valid 10 digit mobile number',
+      'error'
+    );
 
-    const phone = this.mobile.trim();
+    return;
+  }
 
+  this.isSendingOtp = true;
 
-    if (!/^[6-9]\d{9}$/.test(phone)) {
+  this.authService
+    .sendOtp(phone)
+    .subscribe({
 
-      this.showAlert(
+      next: (res: any) => {
 
-        'Enter valid 10 digit mobile number',
+        if (this.destroyed) return;
 
-        'error'
+        this.isSendingOtp = false;
 
-      );
-
-      return;
-
-    }
-
-
-    this.isSendingOtp = true;
-
-
-    this.authService
-      .sendOtp(phone)
-      .subscribe({
-
-
-        next: (res: any) => {
-
-          this.isSendingOtp = false;
-
-          this.otpSent = true;
-
+        if (!res?.success) {
 
           this.showAlert(
-
-            'OTP sent successfully',
-
-            'success'
-
-          );
-
-
-          this.cdr.detectChanges();
-
-        },
-
-
-        error: (err: any) => {
-
-          this.isSendingOtp = false;
-
-
-          console.error(
-            'OTP sending failed:',
-            err
-          );
-
-
-          this.showAlert(
-
-            err.error?.message ||
-            'OTP sending failed',
-
+            res?.message || 'Unable to send OTP',
             'error'
-
           );
 
-
           this.cdr.detectChanges();
+          return;
+        }
+
+        this.otpSent = true;
+        this.otp = '';
+
+        this.startMobileOtpTimer(
+          Number(res.resendAfter) || 60
+        );
+
+        this.showAlert(
+          'OTP sent successfully to your mobile',
+          'success'
+        );
+
+        this.cdr.detectChanges();
+
+      },
+
+      error: (err: any) => {
+
+        if (this.destroyed) return;
+
+        this.isSendingOtp = false;
+
+        if (err.status === 429) {
+
+          const retryAfter = Number(
+            err.headers?.get('Retry-After')
+          );
+
+          this.startMobileOtpTimer(
+            retryAfter > 0 ? retryAfter : 60
+          );
 
         }
 
-      });
+        this.showAlert(
+          err.error?.message ||
+          'OTP sending failed. Please try again.',
+          'error'
+        );
 
+        this.cdr.detectChanges();
+
+      }
+
+    });
+
+}
+
+// ==========================================
+// VERIFY MOBILE OTP - 2FACTOR
+// ==========================================
+
+verifyMobileOtp(): void {
+
+  if (
+    this.destroyed ||
+    !this.otpSent ||
+    this.isSendingOtp ||
+    this.isVerifyingOtp
+  ) {
+    return;
   }
 
+  const phone = this.mobile.trim();
+  const otpCode = this.otp.trim();
 
-  // ==========================================
-  // VERIFY MOBILE OTP
-  // ==========================================
+  if (!/^[6-9]\d{9}$/.test(phone)) {
 
-  async verifyMobileOtp() {
+    this.showAlert(
+      'Invalid mobile number',
+      'error'
+    );
 
-    const phone = this.mobile.trim();
+    return;
+  }
 
-    const otpCode = this.otp.trim();
+  if (!/^\d{6}$/.test(otpCode)) {
 
+    this.showAlert(
+      'Enter a valid 6 digit OTP',
+      'error'
+    );
 
-    if (!otpCode) {
+    return;
+  }
 
-      this.showAlert(
+  this.isVerifyingOtp = true;
 
-        'Enter OTP',
+  this.authService
+    .verifyOtp(phone, otpCode)
+    .subscribe({
 
-        'error'
+      next: (res: any) => {
 
-      );
+        if (this.destroyed) return;
 
-      return;
+        if (
+          !res?.success ||
+          !res.token ||
+          !res.user?._id
+        ) {
 
-    }
-
-
-    this.authService
-      .verifyOtp(
-        phone,
-        otpCode
-      )
-      .subscribe({
-
-
-        next: (res: any) => {
-
-
-          this.storeUserSession(res);
-
-
-          window.dispatchEvent(
-            new Event('userLoggedIn')
-          );
-
+          this.isVerifyingOtp = false;
 
           this.showAlert(
-
-            'Login Successful',
-
-            'success'
-
+            res?.message ||
+            'Invalid login response',
+            'error'
           );
 
+          this.cdr.detectChanges();
+          return;
 
-          // LOGIN POPUP
+        }
 
-          if (this.modalMode) {
+        // SAVE JWT AND USER DETAILS
 
-            this.loginSuccess.emit(
-              res.user
-            );
+        this.storeUserSession(res);
 
-            return;
+        this.stopMobileOtpTimer();
 
-          }
+        this.otp = '';
+        this.otpSent = false;
 
+        window.dispatchEvent(
+          new Event('userLoggedIn')
+        );
 
-          // NORMAL LOGIN PAGE
+        this.showAlert(
+          'Mobile verified successfully',
+          'success'
+        );
 
-          this.redirectAfterLogin(
+        // LOGIN POPUP
+
+        if (this.modalMode) {
+
+          this.isVerifyingOtp = false;
+
+          this.loginSuccess.emit(
             res.user
           );
 
-        },
-
-
-        error: (err: any) => {
-
-          console.error(err);
-
-
-          this.showAlert(
-
-            err.error?.message ||
-            'OTP verification failed',
-
-            'error'
-
-          );
+          return;
 
         }
 
-      });
+        // NORMAL LOGIN / ACCOUNT SETUP
 
-  }
+        void this.redirectAfterLogin(
+          res.user
+        ).finally(() => {
+
+          this.isVerifyingOtp = false;
+
+          if (!this.destroyed) {
+            this.cdr.detectChanges();
+          }
+
+        });
+
+      },
+
+      error: (err: any) => {
+
+        if (this.destroyed) return;
+
+        this.isVerifyingOtp = false;
+
+        this.showAlert(
+          err.error?.message ||
+          'Invalid or expired OTP',
+          'error'
+        );
+
+        this.cdr.detectChanges();
+
+      }
+
+    });
+
+}
 
 
   // ==========================================
@@ -1087,7 +1151,102 @@ export class Login implements OnInit, OnDestroy {
     }
 
   }
+// ==========================================
+// MOBILE OTP RESEND COUNTDOWN
+// ==========================================
 
+private startMobileOtpTimer(
+  seconds: number = 60
+): void {
+
+  this.stopMobileOtpTimer();
+
+  this.resendAvailableAt =
+    Date.now() + seconds * 1000;
+
+  this.resendCountdown = seconds;
+
+  this.mobileOtpTimer = setInterval(() => {
+
+    this.resendCountdown = Math.max(
+      0,
+      Math.ceil(
+        (this.resendAvailableAt - Date.now()) / 1000
+      )
+    );
+
+    if (this.resendCountdown === 0) {
+      this.stopMobileOtpTimer();
+    }
+
+    if (!this.destroyed) {
+      this.cdr.detectChanges();
+    }
+
+  }, 1000);
+
+}
+
+
+// ==========================================
+// STOP MOBILE OTP TIMER
+// ==========================================
+
+private stopMobileOtpTimer(): void {
+
+  clearInterval(this.mobileOtpTimer);
+
+  this.mobileOtpTimer = undefined;
+
+  this.resendCountdown = 0;
+
+  this.resendAvailableAt = 0;
+
+}
+
+
+// ==========================================
+// CHANGE MOBILE NUMBER
+// ==========================================
+
+changeMobileNumber(): void {
+
+  if (
+    this.isSendingOtp ||
+    this.isVerifyingOtp
+  ) {
+    return;
+  }
+
+  this.mobile = '';
+  this.otp = '';
+  this.otpSent = false;
+
+  this.stopMobileOtpTimer();
+
+}
+
+
+// ==========================================
+// FORMAT COUNTDOWN
+// ==========================================
+
+get formattedCountdown(): string {
+
+  const minutes = Math.floor(
+    this.resendCountdown / 60
+  );
+
+  const seconds =
+    this.resendCountdown % 60;
+
+  return (
+    String(minutes).padStart(2, '0') +
+    ':' +
+    String(seconds).padStart(2, '0')
+  );
+
+}
 
   // ==========================================
   // LEGACY EMAIL OTP

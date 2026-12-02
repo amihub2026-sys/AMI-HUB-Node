@@ -23,7 +23,7 @@ imports: [
   styleUrls: ['./post-view.css']
 })
 export class PostViewComponent implements OnInit {
-
+   safeMapUrl: SafeResourceUrl | null = null;
   private readonly apiUrl = `${environment.apiUrl}/posts`;
 
   private getAuthHeaders(): HttpHeaders {
@@ -304,10 +304,10 @@ async loadReviews(): Promise<void> {
   this.averageRating.set(0);
 }
 async loadPost(): Promise<void> {
-  this.isLoading.set(true);
+ this.isLoading.set(true);
   this.loadFailed.set(false);
   this.postData.set(null);
-
+  this.safeMapUrl = null;
   try {
     const response: any = await this.http
       .get<any>(`${this.apiUrl}/${this.postId}`)
@@ -425,7 +425,12 @@ console.log(
   "CATALOG ITEMS:",
   mappedPost.catalogItems
 );
-    this.postData.set(mappedPost);
+   this.postData.set(mappedPost);
+
+// Generate map URL only once
+this.safeMapUrl = this.hasCoordinates()
+  ? this.mapEmbedUrl()
+  : null;
 
     if (mappedPost.images.length > 0) {
       this.selectedMedia.set({
@@ -891,28 +896,35 @@ toNumberOrNull(value: unknown): number | null {
   return Number.isFinite(number) ? number : null;
 }
 
-  hasCoordinates(): boolean {
-    const post = this.postData();
-    return post?.latitude !== null && post?.latitude !== undefined &&
-           post?.longitude !== null && post?.longitude !== undefined;
+hasCoordinates(): boolean {
+  const post = this.postData();
+
+  return (
+    post?.latitude !== null &&
+    post?.latitude !== undefined &&
+    post?.longitude !== null &&
+    post?.longitude !== undefined
+  );
+}
+
+mapEmbedUrl(): SafeResourceUrl {
+  const post = this.postData();
+
+  if (!post || !this.hasCoordinates()) {
+    return this.sanitizer
+      .bypassSecurityTrustResourceUrl('about:blank');
   }
 
-  mapEmbedUrl(): SafeResourceUrl {
-    const post = this.postData();
+  const lat = Number(post.latitude);
+  const lng = Number(post.longitude);
+  const delta = 0.01;
 
-    if (!post || !this.hasCoordinates()) {
-      return this.sanitizer.bypassSecurityTrustResourceUrl('about:blank');
-    }
+  const url =
+    `https://www.openstreetmap.org/export/embed.html?bbox=${lng - delta}%2C${lat - delta}%2C${lng + delta}%2C${lat + delta}&layer=mapnik&marker=${lat}%2C${lng}`;
 
-    const lat = Number(post.latitude);
-    const lng = Number(post.longitude);
-    const delta = 0.01;
-
-    const url =
-      `https://www.openstreetmap.org/export/embed.html?bbox=${lng - delta}%2C${lat - delta}%2C${lng + delta}%2C${lat + delta}&layer=mapnik&marker=${lat}%2C${lng}`;
-
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-  }
+  return this.sanitizer
+    .bypassSecurityTrustResourceUrl(url);
+}
 
   openMap() {
     const post = this.postData();
@@ -1204,12 +1216,15 @@ async submitReview(): Promise<void> {
   );
 }
 goBack(): void {
+  console.log('Back button clicked');
+
   if (window.history.length > 1) {
     this.location.back();
   } else {
-    this.router.navigate(['/']);
+    this.router.navigate(['/'], {
+      replaceUrl: true
+    });
   }
-
 }
 onModalLoginSuccess(user: any): void {
 
