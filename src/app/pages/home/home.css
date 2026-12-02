@@ -5989,3 +5989,22 @@ app-categories{
     transform: none !important;
   }
 }
+/* =====================================
+   HOME SECTION BACK NAVIGATION
+===================================== */
+
+#home-section-featured,
+#home-section-services,
+#home-section-products {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 768px) {
+
+  #home-section-featured,
+  #home-section-services,
+  #home-section-products {
+    scroll-margin-top: 130px;
+  }
+
+}

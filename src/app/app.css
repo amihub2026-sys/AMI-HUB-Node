@@ -4846,3 +4846,1768 @@ body app-root {
   font-size: 11px;
   text-transform: uppercase;
 }
+
+/* ============================================
+   AMI HUB PROFESSIONAL MARKETPLACE FOOTER
+   DESIGN 3 - ROYAL BLUE CORPORATE THEME
+============================================ */
+
+.ami-pro-footer {
+
+  --apf-blue: #10366a;
+  --apf-dark: #09264e;
+  --apf-light: #edf5ff;
+  --apf-white: #ffffff;
+  --apf-text: #c0d3ed;
+  --apf-accent: #9bc7ff;
+  --apf-border: rgba(255, 255, 255, 0.15);
+
+  width: 100%;
+
+  position: relative;
+
+  margin: 0;
+
+  padding: 0;
+
+  background: var(--apf-blue);
+
+  color: var(--apf-white);
+
+  font-family: inherit;
+
+  overflow: hidden;
+
+}
+
+
+/* ============================================
+   COMMON STYLES
+============================================ */
+
+.ami-pro-footer * {
+
+  box-sizing: border-box;
+
+}
+
+.ami-pro-footer a {
+
+  text-decoration: none;
+
+}
+
+.ami-pro-footer button {
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+}
+
+.ami-pro-footer a,
+.ami-pro-footer button {
+
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+.ami-pro-footer a:focus-visible,
+.ami-pro-footer button:focus-visible {
+
+  outline: 2px solid #9bc7ff;
+
+  outline-offset: 4px;
+
+}
+
+
+/* ============================================
+   TOP TRUST STRIP
+============================================ */
+
+.apf-trust-strip {
+
+  width: 100%;
+
+  background: #edf5ff;
+
+  border-top: 1px solid #dce8f8;
+
+  border-bottom: 1px solid #d5e4f9;
+
+}
+
+.apf-trust-container {
+
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+  padding: 22px 30px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: center;
+
+}
+
+.apf-trust-item {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 4px 22px;
+
+}
+
+.apf-trust-item:not(:last-child) {
+
+  border-right: 1px solid #ccdef5;
+
+}
+
+.apf-trust-icon {
+
+  width: 48px;
+
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: #deebff;
+
+  color: #175cb5;
+
+  border-radius: 12px;
+
+  font-size: 22px;
+
+}
+
+.apf-trust-text {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+}
+
+.apf-trust-text strong {
+
+  color: #10366a;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+}
+
+.apf-trust-text span {
+
+  color: #526d91;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+}
+
+
+/* ============================================
+   MAIN FOOTER CONTAINER
+============================================ */
+
+.apf-container {
+
+  max-width: 1280px;
+
+  width: 100%;
+
+  margin: 0 auto;
+
+  padding: 32px 30px 26px;
+
+}
+
+
+/* ============================================
+   BRAND ROW
+============================================ */
+
+.apf-brand-row {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 30px;
+
+  padding-bottom: 26px;
+
+}
+
+.apf-brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+
+}
+
+.apf-logo-link {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+}
+
+.apf-logo {
+
+  display: block;
+
+  width: 155px;
+
+  max-width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+
+}
+
+.apf-brand-content {
+
+  padding-left: 24px;
+
+  border-left: 1px solid
+    rgba(255, 255, 255, 0.20);
+
+}
+
+.apf-brand-content h2 {
+
+  margin: 0 0 7px;
+
+  color: #ffffff;
+
+  font-size: 21px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+
+}
+
+.apf-brand-content p {
+
+  max-width: 350px;
+
+  margin: 0;
+
+  color: var(--apf-text);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+}
+
+
+/* ============================================
+   GOOGLE PLAY DOWNLOAD
+============================================ */
+
+.apf-app-download {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+}
+
+.apf-app-text {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+}
+
+.apf-app-text strong {
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+}
+
+.apf-app-text span {
+
+  color: var(--apf-text);
+
+  font-size: 11px;
+
+}
+
+.apf-google-link {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  transition: transform 0.25s ease;
+
+}
+
+.apf-google-play {
+
+  display: block;
+
+  width: 138px;
+
+  max-width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
+}
+
+.apf-google-link:hover {
+
+  transform: translateY(-3px);
+
+}
+
+
+/* ============================================
+   DIVIDER
+============================================ */
+
+.apf-divider {
+
+  width: 100%;
+
+  height: 1px;
+
+  background: var(--apf-border);
+
+}
+
+
+/* ============================================
+   FOOTER NAVIGATION GRID
+============================================ */
+
+.apf-links-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 60px;
+
+  padding: 30px 0;
+
+}
+
+.apf-column {
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+}
+
+.apf-column h3 {
+
+  position: relative;
+
+  margin: 0 0 12px;
+
+  padding-bottom: 10px;
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1px;
+
+}
+
+.apf-column h3::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: 0;
+
+  width: 30px;
+
+  height: 2px;
+
+  border-radius: 3px;
+
+  background: #78b6ff;
+
+}
+
+
+/* ============================================
+   NORMAL FOOTER LINKS
+============================================ */
+
+.apf-column > a,
+.apf-column > button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0;
+
+  margin: 0;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--apf-text);
+
+  font-size: 13px;
+
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+
+}
+
+.apf-column > a:hover,
+.apf-column > button:hover {
+
+  color: #ffffff;
+
+  transform: translateX(4px);
+
+}
+
+
+/* ============================================
+   OTHER SERVICES
+============================================ */
+
+.apf-services > button {
+
+  width: 100%;
+
+  max-width: 310px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.10);
+
+  background: transparent;
+
+  border-radius: 0;
+
+}
+
+.apf-services > button > i:first-child {
+
+  width: 22px;
+
+  flex-shrink: 0;
+
+  text-align: center;
+
+  font-size: 17px;
+
+  color: #9bc7ff;
+
+}
+
+.apf-services > button > span {
+
+  flex: 1;
+
+}
+
+.apf-services .apf-arrow {
+
+  font-size: 10px;
+
+  color: #9bc7ff;
+
+  opacity: 0.65;
+
+}
+
+.apf-services > button:hover .apf-arrow {
+
+  opacity: 1;
+
+  color: #ffffff;
+
+}
+
+
+/* ============================================
+   CONTACT AND SOCIAL ROW
+============================================ */
+
+.apf-connect-row {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 28px;
+
+  padding-top: 24px;
+
+}
+
+.apf-contact {
+
+  flex: 1;
+
+  min-width: 0;
+
+}
+
+.apf-contact h3,
+.apf-social h3 {
+
+  margin: 0 0 14px;
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+}
+
+.apf-contact-links {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  column-gap: 25px;
+
+  row-gap: 14px;
+
+}
+
+.apf-contact-links a {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--apf-text);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  transition: color 0.2s ease;
+
+}
+
+.apf-contact-links a:hover {
+
+  color: #ffffff;
+
+}
+
+.apf-contact-links i {
+
+  color: #9bc7ff;
+
+  font-size: 14px;
+
+  flex-shrink: 0;
+
+}
+
+.apf-contact-links span {
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* ============================================
+   SOCIAL MEDIA ICONS
+============================================ */
+
+.apf-social {
+
+  flex-shrink: 0;
+
+}
+
+.apf-social-icons {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+}
+
+.apf-social-icons a {
+
+  width: 34px;
+
+  height: 34px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.10);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+
+}
+
+.apf-social-icons a:hover {
+
+  transform: translateY(-4px);
+
+  color: #ffffff;
+
+}
+
+.apf-social-icons a[aria-label="Facebook"]:hover {
+
+  background: #1877f2;
+
+  border-color: #1877f2;
+
+}
+
+.apf-social-icons a[aria-label="Instagram"]:hover {
+
+  background: linear-gradient(
+    135deg,
+    #833ab4,
+    #fd1d1d,
+    #fcb045
+  );
+
+  border-color: transparent;
+
+}
+
+.apf-social-icons a[aria-label="Twitter"]:hover {
+
+  background: #1da1f2;
+
+  border-color: #1da1f2;
+
+}
+
+.apf-social-icons a[aria-label="YouTube"]:hover {
+
+  background: #ff0000;
+
+  border-color: #ff0000;
+
+}
+
+.apf-social-icons a[aria-label="LinkedIn"]:hover {
+
+  background: #0a66c2;
+
+  border-color: #0a66c2;
+
+}
+
+.apf-social-icons a[aria-label="Threads"]:hover {
+
+  background: #000000;
+
+  border-color: #000000;
+
+}
+
+.apf-social-icons a[aria-label="Telegram"]:hover {
+
+  background: #229ed9;
+
+  border-color: #229ed9;
+
+}
+
+.apf-social-icons a[aria-label="WhatsApp"]:hover {
+
+  background: #128c7e;
+
+  border-color: #128c7e;
+
+}
+
+
+/* ============================================
+   COPYRIGHT BOTTOM BAR
+============================================ */
+
+.apf-bottom {
+
+  width: 100%;
+
+  background: #09264e;
+
+  border-top: 1px solid
+    rgba(255, 255, 255, 0.07);
+
+}
+
+.apf-bottom-inner {
+
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+  padding: 17px 30px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 16px;
+
+}
+
+.apf-bottom-inner p {
+
+  margin: 0;
+
+  color: #b7cce8;
+
+  font-size: 12px;
+
+}
+
+.apf-bottom-links {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 24px;
+
+}
+
+.apf-bottom-links a {
+
+  color: #b7cce8;
+
+  font-size: 12px;
+
+  transition: color 0.2s ease;
+
+}
+
+.apf-bottom-links a:hover {
+
+  color: #ffffff;
+
+}
+
+
+/* ============================================
+   TABLET RESPONSIVE
+============================================ */
+
+@media screen and (max-width: 1024px) {
+
+  .apf-container {
+
+    padding: 28px 24px 24px;
+
+  }
+
+  .apf-trust-container {
+
+    padding: 18px 20px;
+
+  }
+
+  .apf-trust-item {
+
+    gap: 10px;
+
+    padding: 4px 12px;
+
+  }
+
+  .apf-trust-text strong {
+
+    font-size: 14px;
+
+  }
+
+  .apf-trust-text span {
+
+    font-size: 11px;
+
+  }
+
+  .apf-brand-row {
+
+    gap: 24px;
+
+  }
+
+  .apf-logo {
+
+    width: 135px;
+
+  }
+
+  .apf-links-grid {
+
+    gap: 30px;
+
+  }
+
+  .apf-connect-row {
+
+    flex-wrap: wrap;
+
+  }
+
+  .apf-contact {
+
+    flex-basis: 100%;
+
+  }
+
+}
+
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
+@media screen and (max-width: 768px) {
+
+  .apf-trust-container {
+
+    padding: 14px 8px;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+  }
+
+  .apf-trust-item {
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    text-align: center;
+
+    gap: 7px;
+
+    padding: 4px 6px;
+
+  }
+
+  .apf-trust-icon {
+
+    width: 37px;
+
+    height: 37px;
+
+    font-size: 17px;
+
+    border-radius: 10px;
+
+  }
+
+  .apf-trust-text strong {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+  }
+
+  .apf-trust-text span {
+
+    display: none;
+
+  }
+
+
+  /* MAIN CONTAINER */
+
+  .apf-container {
+
+    padding: 24px 18px;
+
+  }
+
+
+  /* BRAND */
+
+  .apf-brand-row {
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+  }
+
+  .apf-brand {
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+
+  }
+
+  .apf-logo {
+
+    width: 130px;
+
+  }
+
+  .apf-brand-content {
+
+    padding: 0;
+
+    border-left: none;
+
+  }
+
+  .apf-brand-content h2 {
+
+    font-size: 18px;
+
+    margin-bottom: 6px;
+
+  }
+
+  .apf-brand-content p {
+
+    max-width: 310px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+  }
+
+
+  /* GOOGLE PLAY */
+
+  .apf-app-download {
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+  }
+
+  .apf-app-text {
+
+    text-align: left;
+
+  }
+
+  .apf-app-text strong {
+
+    font-size: 12px;
+
+  }
+
+  .apf-app-text span {
+
+    font-size: 10px;
+
+  }
+
+  .apf-google-play {
+
+    width: 118px;
+
+  }
+
+
+  /* LINK COLUMNS */
+
+  .apf-links-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 24px 16px;
+
+    padding: 24px 0;
+
+  }
+
+  .apf-column {
+
+    gap: 11px;
+
+  }
+
+  .apf-column h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+
+  }
+
+  .apf-column > a,
+  .apf-column > button {
+
+    font-size: 12px;
+
+  }
+
+
+  /* SERVICES COLUMN */
+
+  .apf-services {
+
+    grid-column: 1 / -1;
+
+  }
+
+  .apf-services > button {
+
+    max-width: 100%;
+
+    padding: 11px 0;
+
+  }
+
+  .apf-services > button > i:first-child {
+
+    font-size: 16px;
+
+  }
+
+
+  /* CONTACT */
+
+  .apf-connect-row {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 24px;
+
+    padding-top: 22px;
+
+  }
+
+  .apf-contact {
+
+    width: 100%;
+
+  }
+
+  .apf-contact h3,
+  .apf-social h3 {
+
+    font-size: 14px;
+
+  }
+
+  .apf-contact-links {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+  }
+
+  .apf-contact-links a {
+
+    font-size: 12px;
+
+  }
+
+
+  /* SOCIAL MEDIA */
+
+  .apf-social {
+
+    width: 100%;
+
+  }
+
+  .apf-social-icons {
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+  }
+
+  .apf-social-icons a {
+
+    width: 32px;
+
+    height: 32px;
+
+    font-size: 12px;
+
+  }
+
+
+  /* COPYRIGHT */
+
+  .apf-bottom-inner {
+
+    flex-direction: column;
+
+    text-align: center;
+
+    gap: 12px;
+
+    padding: 16px 14px;
+
+  }
+
+  .apf-bottom-inner p {
+
+    font-size: 11px;
+
+  }
+
+  .apf-bottom-links {
+
+    gap: 20px;
+
+  }
+
+  .apf-bottom-links a {
+
+    font-size: 11px;
+
+  }
+
+  /* Space for existing fixed mobile navigation */
+
+  .has-mobile-commerce-nav .ami-pro-footer {
+
+    padding-bottom:
+      calc(70px + env(safe-area-inset-bottom, 0px));
+
+    background: #09264e;
+
+  }
+
+}
+
+
+/* ============================================
+   SMALL MOBILE DEVICES
+============================================ */
+
+@media screen and (max-width: 360px) {
+
+  .apf-container {
+
+    padding-left: 13px;
+
+    padding-right: 13px;
+
+  }
+
+  .apf-trust-text strong {
+
+    font-size: 10px;
+
+  }
+
+  .apf-links-grid {
+
+    column-gap: 12px;
+
+  }
+
+  .apf-social-icons {
+
+    gap: 6px;
+
+  }
+
+  .apf-social-icons a {
+
+    width: 29px;
+
+    height: 29px;
+
+  }
+
+}
+
+
+/* ============================================
+   REDUCED MOTION ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ami-pro-footer a,
+  .ami-pro-footer button {
+
+    transition: none;
+
+  }
+
+  .ami-pro-footer a:hover,
+  .ami-pro-footer button:hover {
+
+    transform: none;
+
+  }
+
+}
+/* =========================================
+   COMPACT PROFESSIONAL FOOTER
+========================================= */
+
+/* Reduce trust strip height */
+.apf-trust-container {
+  padding: 12px 30px;
+}
+
+.apf-trust-item {
+  padding: 2px 15px;
+  gap: 10px;
+}
+
+.apf-trust-icon {
+  width: 36px;
+  height: 36px;
+  font-size: 17px;
+  border-radius: 8px;
+}
+
+.apf-trust-text {
+  gap: 3px;
+}
+
+/* Reduce main footer spacing */
+.apf-container {
+  padding: 18px 30px 16px;
+}
+
+/* Compact brand section */
+.apf-brand-row {
+  padding-bottom: 14px;
+  gap: 20px;
+}
+
+.apf-brand {
+  gap: 18px;
+}
+
+.apf-logo {
+  width: 135px;
+  height: auto;
+}
+
+.apf-brand-content {
+  padding-left: 18px;
+}
+
+.apf-brand-content h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.apf-brand-content p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.apf-google-play {
+  width: 120px;
+}
+
+/* Reduce navigation section height */
+.apf-links-grid {
+  padding: 18px 0;
+  gap: 40px;
+}
+
+.apf-column {
+  gap: 6px;
+}
+
+.apf-column h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+  padding-bottom: 7px;
+}
+
+.apf-column > a,
+.apf-column > button {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Compact other services */
+.apf-services > button {
+  padding: 7px 0;
+  gap: 10px;
+}
+
+/* Compact contact and social media */
+.apf-connect-row {
+  padding-top: 14px;
+  gap: 20px;
+}
+
+.apf-contact h3,
+.apf-social h3 {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.apf-social-icons {
+  gap: 6px;
+}
+
+.apf-social-icons a {
+  width: 29px;
+  height: 29px;
+  font-size: 12px;
+}
+
+/* Reduce copyright bar height */
+.apf-bottom-inner {
+  padding: 10px 30px;
+}
+
+/* =========================================
+   MOBILE COMPACT FOOTER
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+  .apf-trust-container {
+    padding: 9px 6px;
+  }
+
+  .apf-trust-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .apf-container {
+    padding: 16px 15px;
+  }
+
+  .apf-brand-row {
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  .apf-brand {
+    gap: 8px;
+  }
+
+  .apf-logo {
+    width: 115px;
+  }
+
+  .apf-brand-content {
+    padding-left: 0;
+  }
+
+  .apf-links-grid {
+    gap: 18px 12px;
+    padding: 16px 0;
+  }
+
+  .apf-column {
+    gap: 7px;
+  }
+
+  .apf-column h3 {
+    font-size: 13px;
+  }
+
+  .apf-column > a,
+  .apf-column > button {
+    font-size: 12px;
+  }
+
+  .apf-connect-row {
+    gap: 16px;
+    padding-top: 14px;
+  }
+
+  .apf-contact-links {
+    gap: 8px;
+  }
+
+  .apf-bottom-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+}
+/* =========================================
+   FOOTER FONT SIZE IMPROVEMENT
+========================================= */
+
+/* Trust strip */
+.apf-trust-text strong {
+  font-size: 16px;
+}
+
+.apf-trust-text span {
+  font-size: 13px;
+}
+
+/* Brand content */
+.apf-brand-content h2 {
+  font-size: 22px;
+}
+
+.apf-brand-content p {
+  font-size: 14px;
+}
+
+/* Google Play text */
+.apf-app-text strong {
+  font-size: 16px;
+}
+
+.apf-app-text span {
+  font-size: 13px;
+}
+
+/* Column headings */
+.apf-column h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Navigation links */
+.apf-column > a,
+.apf-column > button {
+  font-size: 15px;
+}
+
+/* Contact and social headings */
+.apf-contact h3,
+.apf-social h3 {
+  font-size: 17px;
+}
+
+/* Contact details */
+.apf-contact-links a {
+  font-size: 14px;
+}
+
+/* Social media icons */
+.apf-social-icons a {
+  font-size: 14px;
+}
+
+/* Copyright and bottom links */
+.apf-bottom-inner p,
+.apf-bottom-links a {
+  font-size: 13px;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .apf-trust-text strong {
+    font-size: 12px;
+  }
+
+  .apf-brand-content h2 {
+    font-size: 19px;
+  }
+
+  .apf-brand-content p {
+    font-size: 13px;
+  }
+
+  .apf-column h3 {
+    font-size: 15px;
+  }
+
+  .apf-column > a,
+  .apf-column > button {
+    font-size: 13px;
+  }
+
+  .apf-contact-links a {
+    font-size: 13px;
+  }
+
+  .apf-bottom-inner p,
+  .apf-bottom-links a {
+    font-size: 12px;
+  }
+}
+/* FOOTER WIDTH ADJUSTMENT */
+
+.apf-container,
+.apf-trust-container,
+.apf-bottom-inner {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .apf-container,
+  .apf-trust-container,
+  .apf-bottom-inner {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+}
+/* =========================================
+   MOBILE FOOTER - TWO COLUMN LAYOUT
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+  .apf-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    padding: 16px 12px;
+  }
+
+  .apf-brand-row,
+  .apf-divider {
+    grid-column: 1 / -1;
+  }
+
+  /* Combine footer sections into one grid */
+
+  .apf-links-grid,
+  .apf-connect-row {
+    display: contents;
+  }
+
+  /* Explore Marketplace - Left */
+  .apf-links-grid > .apf-column:nth-child(1) {
+    grid-column: 1;
+  }
+
+  /* Customer Support - Right */
+  .apf-links-grid > .apf-column:nth-child(2) {
+    grid-column: 2;
+  }
+
+  /* Other Services - Left */
+  .apf-services {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .apf-services > button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 6px;
+    padding: 6px 0;
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .apf-services > button > i:first-child {
+    width: 16px;
+    font-size: 13px;
+  }
+
+  .apf-services .apf-arrow {
+    display: none;
+  }
+
+  /* Contact Us - Right */
+  .apf-contact {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .apf-contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .apf-contact-links a {
+    font-size: 11px;
+    gap: 6px;
+    line-height: 1.5;
+  }
+
+  .apf-contact-links span {
+    overflow-wrap: anywhere;
+  }
+
+  .apf-contact-links i {
+    font-size: 12px;
+  }
+
+  /* Follow Us - Full Width */
+  .apf-social {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* Remove divider between Services and Contact */
+  .apf-links-grid + .apf-divider {
+    display: none;
+  }
+
+  .apf-column h3,
+  .apf-contact h3,
+  .apf-social h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+} 

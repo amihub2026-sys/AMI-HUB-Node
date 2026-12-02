@@ -700,42 +700,291 @@
   </main>
 
   <!-- FOOTER -->
-  <footer
-    class="footer"
-    *ngIf="
-      !currentUrl.includes('login') &&
-      !currentUrl.includes('admin') &&
-      !currentUrl.includes('service') &&
-      !currentUrl.includes('products') &&
-      !currentUrl.includes('details') &&
-      !currentUrl.includes('chats')
-    "
-  >
-    <div class="footer-glow"></div>
 
-    <div class="footer-container">
-      <div class="footer-brand">
-        <div class="footer-brand-top">
-          <div class="footer-logo-wrap">
-            <img
-              src="assets/hub_logo.png"
-              alt="AMI HUB Logo"
-              class="footer-logo"
-            />
-          </div>
+<!-- =========================================
+     AMI HUB PROFESSIONAL MARKETPLACE FOOTER
+========================================== -->
 
-          <span class="footer-badge">Trusted Marketplace</span>
+<footer
+  class="ami-pro-footer"
+  *ngIf="
+    !currentUrl.includes('login') &&
+    !currentUrl.includes('admin') &&
+    !currentUrl.includes('service') &&
+    !currentUrl.includes('products') &&
+    !currentUrl.includes('details') &&
+    !currentUrl.includes('chats')
+  "
+>
+
+  <!-- TOP TRUST STRIP -->
+
+
+
+  <!-- MAIN FOOTER -->
+
+  <div class="apf-container">
+
+
+    <!-- BRAND AND APP DOWNLOAD -->
+
+    <div class="apf-brand-row">
+
+      <div class="apf-brand">
+
+        <a
+          routerLink="/"
+          class="apf-logo-link"
+          aria-label="AMI HUB Home"
+        >
+
+          <img
+            src="assets/hub_logo.png"
+            alt="AMI HUB Logo"
+            class="apf-logo"
+          />
+
+        </a>
+
+        <div class="apf-brand-content">
+
+          <h2>Discover. Connect. Grow.</h2>
+
+          <p>
+            Your marketplace for local products,
+            services and business opportunities.
+          </p>
+
         </div>
 
-        <p>
-          Buy, sell and discover products or trusted services near you
-          with a secure, simple and user-friendly marketplace experience.
-        </p>
+      </div>
 
-        <div class="social-icons">
+
+      <!-- GOOGLE PLAY DOWNLOAD -->
+
+      <div class="apf-app-download">
+
+        <div class="apf-app-text">
+
+          <strong>Get the AMI HUB App</strong>
+
+          <span>Marketplace at your fingertips</span>
+
+        </div>
+
+        <a
+          href="https://play.google.com/store/apps/details?id=com.amihub.app&pcampaignid=web_share"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="apf-google-link"
+        >
+
+          <img
+            src="assets/ads/google.png"
+            alt="Get it on Google Play"
+            class="apf-google-play"
+          />
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- DIVIDER -->
+
+    <div class="apf-divider"></div>
+
+
+    <!-- FOOTER NAVIGATION COLUMNS -->
+
+    <div class="apf-links-grid">
+
+
+      <!-- EXPLORE MARKETPLACE -->
+
+      <div class="apf-column">
+
+        <h3>Explore Marketplace</h3>
+
+        <a routerLink="/products">
+          Products
+        </a>
+
+        <a routerLink="/service-list">
+          Services
+        </a>
+
+        <a routerLink="/job">
+          Latest Jobs
+        </a>
+
+        <a routerLink="/all-categories">
+          Browse Categories
+        </a>
+
+        <button
+          type="button"
+          (click)="postService(); closeMenu()"
+        >
+          Advertise With Us
+        </button>
+
+      </div>
+
+
+      <!-- SUPPORT -->
+
+      <div class="apf-column">
+
+        <h3>Customer Support</h3>
+
+        <a routerLink="/help">
+          Toll Free
+        </a>
+
+        <a routerLink="/about">
+          About Us
+        </a>
+
+        <a routerLink="/contact">
+          Contact Us
+        </a>
+
+        <a routerLink="/terms">
+          Terms &amp; Conditions
+        </a>
+
+        <a routerLink="/privacy-policy">
+          Privacy Policy
+        </a>
+
+        <a routerLink="/refund-policy">
+          Refund Policy
+        </a>
+
+        <a routerLink="/delete-account">
+          Delete Account
+        </a>
+
+      </div>
+
+
+      <!-- OTHER SERVICES -->
+
+      <div class="apf-column apf-services">
+
+        <h3>Other Services</h3>
+
+        <button
+          type="button"
+          (click)="openService('website')"
+        >
+
+          <i class="fas fa-globe"></i>
+
+          <span>Simple Website</span>
+
+          <i class="fas fa-chevron-right apf-arrow"></i>
+
+        </button>
+
+
+        <button
+          type="button"
+          (click)="openService('whatsapp')"
+        >
+
+          <i class="fab fa-whatsapp"></i>
+
+          <span>WhatsApp Ordering</span>
+
+          <i class="fas fa-chevron-right apf-arrow"></i>
+
+        </button>
+
+
+        <button
+          type="button"
+          (click)="openService('google')"
+        >
+
+          <i class="fas fa-map-marked-alt"></i>
+
+          <span>Google Listing Setup</span>
+
+          <i class="fas fa-chevron-right apf-arrow"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- DIVIDER -->
+
+    <div class="apf-divider"></div>
+
+
+    <!-- CONTACT AND SOCIAL MEDIA -->
+
+    <div class="apf-connect-row">
+
+      <div class="apf-contact">
+
+        <h3>Contact Us</h3>
+
+        <div class="apf-contact-links">
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Madurai"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <i class="fas fa-map-marker-alt"></i>
+
+            <span>Madurai, Tamil Nadu, India</span>
+
+          </a>
+
+
+          <a href="tel:+919042111424">
+
+            <i class="fas fa-phone"></i>
+
+            <span>+91 90421 11424</span>
+
+          </a>
+
+
+          <a href="mailto:amihub2026@gmail.com">
+
+            <i class="fas fa-envelope"></i>
+
+            <span>amihub2026@gmail.com</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- SOCIAL MEDIA -->
+
+      <div class="apf-social">
+
+        <h3>Follow Us</h3>
+
+        <div class="apf-social-icons">
+
           <a
             href="https://facebook.com/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="Facebook"
           >
             <i class="fab fa-facebook-f"></i>
@@ -744,6 +993,7 @@
           <a
             href="https://instagram.com/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="Instagram"
           >
             <i class="fab fa-instagram"></i>
@@ -752,6 +1002,7 @@
           <a
             href="https://twitter.com/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="Twitter"
           >
             <i class="fab fa-twitter"></i>
@@ -760,6 +1011,7 @@
           <a
             href="https://youtube.com/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="YouTube"
           >
             <i class="fab fa-youtube"></i>
@@ -768,6 +1020,7 @@
           <a
             href="https://linkedin.com/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
           >
             <i class="fab fa-linkedin-in"></i>
@@ -776,6 +1029,7 @@
           <a
             href="https://threads.net/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="Threads"
           >
             <i class="fab fa-threads"></i>
@@ -784,6 +1038,7 @@
           <a
             href="https://t.me/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="Telegram"
           >
             <i class="fab fa-telegram-plane"></i>
@@ -792,117 +1047,51 @@
           <a
             href="https://wa.me/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="WhatsApp"
           >
             <i class="fab fa-whatsapp"></i>
           </a>
-        </div>
-      </div>
 
-      <div class="footer-column">
-        <h3>Support</h3>
-
-        <a routerLink="/help">Toll Free</a>
-        <a routerLink="/about">About Us</a>
-        <a routerLink="/contact">Contact Us</a>
-        <a routerLink="/terms">Terms & Conditions</a>
-        <a routerLink="/privacy-policy">Privacy Policy</a>
-        <a routerLink="/refund-policy">Refund Policy</a>
-        <a routerLink="/delete-account">Delete Account</a>
-      </div>
-
-      <div class="footer-column footer-services">
-        <h3 class="services-title">Other Services</h3>
-
-        <div class="services-list">
-          <div
-            class="service-pill"
-            (click)="openService('website')"
-          >
-            <i class="fas fa-globe"></i>
-            <span>Simple Website</span>
-          </div>
-
-          <div
-            class="service-pill"
-            (click)="openService('whatsapp')"
-          >
-            <i class="fab fa-whatsapp"></i>
-            <span>WhatsApp Ordering</span>
-          </div>
-
-          <div
-            class="service-pill"
-            (click)="openService('google')"
-          >
-            <i class="fas fa-map-marked-alt"></i>
-            <span>Google Listing Setup</span>
-          </div>
         </div>
 
-        <div class="footer-app-mini">
-          <span class="mini-app-text">
-            Get the AMI HUB App
-          </span>
-
-          <a
-            href="https://play.google.com/store/apps/details?id=com.amihub.app&pcampaignid=web_share"
-            target="_blank"
-          >
-            <img
-              src="assets/ads/google.png"
-              alt="Get it on Google Play"
-              class="google-play-mini"
-            />
-          </a>
-        </div>
       </div>
 
-      <div class="footer-column">
-        <h3>Contact Us</h3>
-
-        <p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Madurai"
-            target="_blank"
-          >
-            <i class="fas fa-map-marker-alt"></i>
-            Madurai, Tamil Nadu, India
-          </a>
-        </p>
-
-        <p>
-          <a href="tel:+919042111424">
-            <i class="fas fa-phone"></i>
-            +91 9042111424
-          </a>
-        </p>
-
-        <p>
-          <a href="mailto:amihub2026@gmail.com">
-            <i class="fas fa-envelope"></i>
-            amihub2026@gmail.com
-          </a>
-        </p>
-
-        <div class="footer-mini-card">
-          <span>Fast posting</span>
-          <span>Trusted listings</span>
-          <span>Local reach</span>
-        </div>
-      </div>
     </div>
 
-    <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <p>© 2026 AMI HUB. All rights reserved.</p>
+  </div>
 
-        <div class="footer-bottom-links">
-          <a routerLink="/terms">Terms</a>
-          <a routerLink="/privacy-policy">Privacy</a>
-          <a routerLink="/contact">Contact</a>
-        </div>
+
+  <!-- COPYRIGHT BOTTOM BAR -->
+
+  <div class="apf-bottom">
+
+    <div class="apf-bottom-inner">
+
+      <p>
+        © 2026 AMI HUB. All rights reserved.
+      </p>
+
+      <div class="apf-bottom-links">
+
+        <a routerLink="/terms">
+          Terms
+        </a>
+
+        <a routerLink="/privacy-policy">
+          Privacy
+        </a>
+
+        <a routerLink="/contact">
+          Contact
+        </a>
+
       </div>
+
     </div>
-  </footer>
+
+  </div>
+
+</footer>
+
 </div>
