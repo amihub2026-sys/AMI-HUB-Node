@@ -1076,190 +1076,91 @@ export class Payment implements OnInit {
   // SAVE BOOST ENTRY
   // ==========================================
 
-  private async saveBoostEntry(
+private async saveBoostEntry(
 
-    paymentPayload: PaymentPayload = {}
+  paymentPayload: PaymentPayload = {}
 
-  ): Promise<void> {
+): Promise<void> {
 
-    const postId = String(
+  const postId = String(
 
-      this.postData?._id ||
+    this.postData?._id ||
 
-      this.postData?.postid ||
+    this.postData?.postid ||
 
-      this.postData?.id ||
+    this.postData?.id ||
 
-      this.planData?.postId ||
+    this.planData?.postId ||
 
-      ''
+    ''
 
+  );
+
+  if (!postId) {
+    throw new Error('Post ID not found');
+  }
+
+  if (
+    !paymentPayload.razorpay_order_id ||
+    !paymentPayload.razorpay_payment_id
+  ) {
+    throw new Error(
+      'Verified boost payment details are missing'
     );
+  }
 
-    if (!postId) {
+  const response: any = await this.api
 
-      throw new Error(
-        'Post ID not found for featured ad'
-      );
-
-    }
-
-
-    const planId =
-      this.getSelectedPlanId();
-
-    const planName =
-      this.getSelectedPlanName();
-
-    const durationDays = Number(
-
-      this.planData?.durationDays ||
-
-      this.planData?.duration_days ||
-
-      1
-
-    );
-
-
-    const startDate = new Date();
-
-    const endDate = new Date();
-
-    endDate.setDate(
-
-      startDate.getDate() + durationDays
-
-    );
-
-
-    const userId =
-
-      localStorage.getItem('userId') ||
-
-      localStorage.getItem('userid') ||
-
-      null;
-
-
-    const boostPayload = {
-
-      userId,
+    .post('/boost-plans/purchase', {
 
       postId,
 
-      ad_type:
-
-        this.postData?.adtype ||
-
-        this.postData?.conditiontype ||
-
-        this.adType,
-
-      boost_plan_id: planId,
-
-      boost_name: planName,
-
-      amount: this.amount,
-
-      paymentstatus: 'paid',
-
-      razorpay_payment_id:
-
-        paymentPayload.razorpay_payment_id ||
-        null,
+      boost_plan_id: this.getSelectedPlanId(),
 
       razorpay_order_id:
+        paymentPayload.razorpay_order_id,
 
-        paymentPayload.razorpay_order_id ||
-        null,
+      razorpay_payment_id:
+        paymentPayload.razorpay_payment_id,
 
       razorpay_signature:
+        paymentPayload.razorpay_signature
 
-        paymentPayload.razorpay_signature ||
-        null,
+    })
 
-      startdate:
-        startDate.toISOString(),
+    .toPromise();
 
-      enddate:
-        endDate.toISOString(),
+  if (response?.success !== true) {
 
-      isactive: true,
-
-      createdon:
-        new Date().toISOString()
-
-    };
-
-
-    const response: any = await this.api
-
-      .post(
-        '/boost-plans/purchase',
-        boostPayload
-      )
-
-      .toPromise();
-
-
-    if (response?.success === false) {
-
-      throw new Error(
-
-        response?.message ||
-
-        'Unable to activate featured plan'
-
-      );
-
-    }
+    throw new Error(
+      response?.message ||
+      'Featured activation failed. Do not pay again.'
+    );
 
   }
+
+  console.log(
+    'FEATURED ACTIVATION SUCCESS'
+  );
+
+}
 
 
   // ==========================================
   // UPDATE EXISTING FEATURED POST
   // ==========================================
 
-  private async updateExistingPostAsFeatured(
+private async updateExistingPostAsFeatured(
 
-    paymentPayload: PaymentPayload = {}
+  paymentPayload: PaymentPayload = {}
 
-  ): Promise<void> {
+): Promise<void> {
 
-    const postId = String(
+  await this.saveBoostEntry(paymentPayload);
 
-      this.postData?._id ||
+}
 
-      this.postData?.postid ||
-
-      this.postData?.id ||
-
-      this.planData?.postId ||
-
-      ''
-
-    );
-
-    if (!postId) {
-
-      throw new Error(
-        'Post ID not found'
-      );
-
-    }
-
-
-    // Temporarily prevent direct featured activation
-    // until backend boost authorization is secured.
-
-    throw new Error(
-      'Featured payment activation is temporarily unavailable. Contact support.'
-    );
-
-  }
-
+   
 
   // ==========================================
   // INSERT NEW POST AFTER PAYMENT
@@ -1711,14 +1612,29 @@ export class Payment implements OnInit {
   ): Promise<void> {
 
     try {
+if (this.isFeaturedPlanFlow()) {
 
-      if (this.isFeaturedPlanFlow()) {
+  if (!this.isExistingPostFeaturedFlow()) {
+    throw new Error(
+      'Existing advertisement not found'
+    );
+  }
 
-        throw new Error(
-          'Featured activation is temporarily unavailable.'
-        );
+  await this.updateExistingPostAsFeatured(
+    paymentPayload
+  );
 
-      }
+} else {
+
+  // EXISTING SUBSCRIPTION FLOW
+
+  await this.createUserSubscription();
+
+  await this.insertNewPostAfterPayment(
+    paymentPayload
+  );
+
+}
 
 
       // VALIDATE SUBSCRIPTION
@@ -2014,22 +1930,23 @@ export class Payment implements OnInit {
 
     }
 
+if (this.isFeaturedPlanFlow()) {
 
-    // TEMPORARY FEATURED PAYMENT PROTECTION
+  if (!this.isExistingPostFeaturedFlow()) {
+    this.errorMessage.set(
+      'Please select an existing advertisement to boost.'
+    );
+    return;
+  }
 
-    if (this.isFeaturedPlanFlow()) {
+  if (this.amount <= 0 || this.isAdminPosting) {
+    this.errorMessage.set(
+      'Select a valid paid boost plan for your own advertisement.'
+    );
+    return;
+  }
 
-      const msg =
-        'Featured payments are temporarily unavailable.';
-
-      this.errorMessage.set(msg);
-
-      this.snackbar.show(msg, 'error');
-
-      return;
-
-    }
-
+}
 
     // ADMIN PAID PURCHASE PROTECTION
 
@@ -2187,24 +2104,28 @@ if (!this.razorpayKey.startsWith('rzp_live_S7g9JgHJea4xYt')) {
       // CREATE RAZORPAY ORDER
       // ==================================
 
-      const data: any = await this.api
+ 
+const data: any = await this.api
+  .post('/payment/create-order', {
 
-        .post('/payment/create-order', {
+    planId: this.getSelectedPlanId(),
 
-          planId:
-            this.getSelectedPlanId(),
+    planType: this.isFeaturedPlanFlow()
+      ? 'boost'
+      : 'subscription',
 
-          planType:
-            this.isFeaturedPlanFlow()
+    postId: this.isFeaturedPlanFlow()
+      ? String(
+          this.postData?._id ||
+          this.postData?.postid ||
+          this.postData?.id ||
+          this.planData?.postId ||
+          ''
+        )
+      : null
 
-              ? 'boost'
-
-              : 'subscription'
-
-        })
-
-        .toPromise();
-
+  })
+  .toPromise();
 
       if (
 
@@ -2544,15 +2465,19 @@ if (!this.razorpayKey.startsWith('rzp_live_S7g9JgHJea4xYt')) {
     }
 
 
-    if (this.isFeaturedPlanFlow()) {
-
-      this.errorMessage.set(
-        'Featured payment recovery requires administrator support.'
-      );
-
-      return;
-
-    }
+ if (
+  this.isFeaturedPlanFlow() &&
+  (
+    !this.isExistingPostFeaturedFlow() ||
+    this.isAdminPosting ||
+    this.amount <= 0
+  )
+) {
+  this.errorMessage.set(
+    'Invalid featured payment recovery.'
+  );
+  return;
+}
 
 
     if (
@@ -2681,10 +2606,12 @@ if (!this.razorpayKey.startsWith('rzp_live_S7g9JgHJea4xYt')) {
       if (
 
         verifiedPayment?.planType &&
-
-        verifiedPayment.planType !==
-          'subscription'
-
+verifiedPayment.planType !==
+  (
+    this.isFeaturedPlanFlow()
+      ? 'boost'
+      : 'subscription'
+  )
       ) {
 
         throw new Error(
