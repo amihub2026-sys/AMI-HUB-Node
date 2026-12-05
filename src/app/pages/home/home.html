@@ -123,124 +123,6 @@
 
 
 
-<section class="mini-promos">
-  <div class="promo-grid">
-
-  <div class="promo-card matrimony-card featured-matrimony-card">
-  <div class="promo-top-line"></div>
-
-  <div class="promo-icon-wrap">
-    <span class="promo-icon">💖</span>
-    <span class="heart-ripple ripple-1"></span>
-    <span class="heart-ripple ripple-2"></span>
-  </div>
-
-  <span class="promo-badge">Top Choice</span>
-
-  <h3>Thirumagal Matrimony</h3>
-
-  <p>
-    Find your perfect life partner with trusted profiles and secure
-    connections.
-  </p>
-
-<div class="promo-action">
-  <a
-    href="https://thirumagalmatrimony.in/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <button type="button">Start Your Journey →</button>
-  </a>
-</div>
-
-  <span class="love-spark spark-1"></span>
-  <span class="love-spark spark-2"></span>
-  <span class="love-spark spark-3"></span>
-  <span class="love-spark spark-4"></span>
-  <span class="love-spark spark-5"></span>
-
-  <span class="bg-orb orb-1"></span>
-  <span class="bg-orb orb-2"></span>
-</div>
-    <!-- Sastha Driving School -->
-    <div class="promo-card driving-card featured-promo">
-      <div class="promo-top-line"></div>
-
-      <div class="promo-icon-wrap">
-        <span class="promo-icon">🚗</span>
-      </div>
-
-      <span class="promo-badge">Top Choice</span>
-
-      <h3>Sastha Driving School</h3>
-
-      <p>
-        Learn driving with expert trainers. Safe, confident and real-road
-        driving experience.
-      </p>
-
-      <div class="promo-action">
-        <button type="button">Book a Lesson →</button>
-      </div>
-    </div>
-
-    <!-- AMI HUB -->
-    <div class="promo-card amihub-card">
-      <div class="promo-top-line"></div>
-
-      <div class="promo-icon-wrap">
-        <span class="promo-icon">🏢</span>
-      </div>
-<span class="promo-badge">Top Choice</span>
-      <h3>AMI HUB</h3>
-
-      <p>
-AMI HUB creates smart, modern, and scalable digital solutions for businesses worldwide      </p>
-
-      <div class="promo-action">
-<a
-    href="https://amihubit.netlify.app/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <button type="button">Explore Now→</button>
-  </a>
- </div>
-    </div>
-    <div class="mobile-only-card">
-
-  <div class="promo-card matrimony-card featured-matrimony-card">
-    <div class="promo-top-line"></div>
-
-    <div class="promo-icon-wrap">
-      <span class="promo-icon">💖</span>
-    </div>
-
-    <span class="promo-badge">Top Choice</span>
-
-    <h3>Thirumagal Matrimony</h3>
-
-    <p>
-      Find your perfect life partner with trusted profiles and secure
-      connections.
-    </p>
-
-    <div class="promo-action">
-      <a
-        href="https://thirumagalmatrimony.in/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <button type="button">Start Your Journey →</button>
-      </a>
-    </div>
-  </div>
-
-</div>
-
-  </div>
-</section>
   <!-- TABS SEARCH -->
   <!-- <section class="search-section">
     <div class="search-block">
@@ -441,18 +323,6 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
 </div>
 
   </section> --> 
-  <!-- BOOST CTA -->
-  <section class="boost-banner">
-    <div class="boost-left">
-      <div class="boost-icon">🚀</div>
-      <div>
-        <h3>Boost Your Ad & Reach 10x More Buyers!</h3>
-        <p>Get more visibility with Featured Listings and Premium Placement.</p>
-      </div>
-    </div>
-
-    <button class="boost-btn" (click)="goToSubscriptionPlan()">Upgrade Now</button>
-  </section>
 
   <!-- TRENDING NEAR YOU -->
 <section
@@ -513,7 +383,7 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
 
     <!-- CATEGORY -->
     <p class="category">
-      ✦ {{ post.category || post.categoryname || 'Trending Ad' }}
+       {{ post.category || post.categoryname || 'Trending Ad' }}
     </p>
 
     <!-- TITLE -->
@@ -563,7 +433,37 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
     </div>
   </section>
 
+<!-- BOOST CTA -->
 
+<!-- BOOST CTA -->
+
+<section class="boost-banner">
+
+  <div class="boost-left">
+
+    <div class="boost-icon">
+      <i class="fas fa-rocket"></i>
+    </div>
+
+    <div class="boost-content">
+
+      <h3>Boost Your Ad & Grow Your Business</h3>
+
+      <p>Premium placement and better visibility</p>
+
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    class="boost-btn"
+    (click)="goToSubscriptionPlan()"
+  >
+    Upgrade Now
+  </button>
+
+</section>
   <!-- NEW PRODUCTS -->
 <section
   id="home-section-products"
@@ -617,7 +517,7 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
 
     <!-- CATEGORY -->
     <p class="category">
-      ✦ {{ post.category || post.categoryname || 'Trending Ad' }}
+       {{ post.category || post.categoryname || 'Trending Ad' }}
     </p>
 
     <!-- TITLE -->
@@ -632,10 +532,10 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
 
     <!-- RATING + LOCATION -->
     <div class="info-row">
-
+<!-- 
       <span>
         ⭐ 4.8
-      </span>
+      </span> -->
 <span>
   <i class="fas fa-location-dot"></i>
   {{ getDistrict(post) || 'Location not available' }}
@@ -802,90 +702,316 @@ AMI HUB creates smart, modern, and scalable digital solutions for businesses wor
 
 
  
- <!-- STATS SECTION -->
- <section class="achievements-section">
-  <div class="achievements-shell">
-    <div class="achievements-intro">
-      <span class="section-badge">Our Growth</span>
-      <h2 class="section-title">Our Marketplace Achievements</h2>
-      <p class="section-subtitle">
-        Trusted by buyers, sellers, and service providers across the marketplace.
+<!-- =========================================
+     AMI HUB ACHIEVEMENTS & BUSINESS SOLUTIONS
+========================================== -->
+
+<section class="ami-growth-section">
+
+  <!-- SECTION HEADING -->
+
+  <div class="ami-growth-heading">
+
+    <span class="ami-growth-tag">
+      CONNECTING BUSINESS · CREATING OPPORTUNITIES
+    </span>
+
+    <h2>Growing Together with AMI HUB</h2>
+
+    <p>
+      Connecting customers, businesses and professionals
+      through one powerful digital platform.
+    </p>
+
+  </div>
+
+
+  <!-- =====================================
+       MARKETPLACE ACHIEVEMENTS
+  ====================================== -->
+
+  <div class="ami-stats-grid">
+
+    <!-- CUSTOMERS -->
+
+    <div class="ami-stat-card stat-customers">
+
+      <div class="ami-stat-icon">
+        <i class="fas fa-users"></i>
+      </div>
+
+      <h3>{{ animatedCustomersCount }}+</h3>
+
+      <h4>Happy Customers</h4>
+
+      <p>Growing trust every day</p>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="ami-stat-card stat-products">
+
+      <div class="ami-stat-icon">
+        <i class="fas fa-box-open"></i>
+      </div>
+
+      <h3>{{ animatedProductsCount }}+</h3>
+
+      <h4>Products Sold</h4>
+
+      <p>Discover quality products</p>
+
+    </div>
+
+
+    <!-- SERVICES -->
+
+    <div class="ami-stat-card stat-services">
+
+      <div class="ami-stat-icon">
+        <i class="fas fa-handshake"></i>
+      </div>
+
+      <h3>{{ animatedServicesCount }}+</h3>
+
+      <h4>Services Completed</h4>
+
+      <p>Connecting professionals</p>
+
+    </div>
+
+
+    <!-- SELLERS -->
+
+    <div class="ami-stat-card stat-sellers">
+
+      <div class="ami-stat-icon">
+        <i class="fas fa-store"></i>
+      </div>
+
+      <h3>{{ animatedSellersCount }}+</h3>
+
+      <h4>Trusted Sellers</h4>
+
+      <p>Growing business network</p>
+
+    </div>
+
+  </div>
+</section>
+<!-- =========================================
+     DISCOVER EVERYDAY SERVICES
+========================================= -->
+
+<section class="ami-discover">
+
+  <div class="ami-discover-header">
+
+    <h2>Discover Everyday Services with AMI HUB</h2>
+
+    <p>
+      Find local businesses, products, professional services
+      and career opportunities, all in one place.
+    </p>
+
+  </div>
+
+  <div class="ami-discover-grid">
+
+    <!-- BUY & SELL -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-shopping-bag"></i>
+
+      <h3>Buy & Sell</h3>
+
+      <p>
+        Discover electronics, furniture, fashion and everyday
+        products. Connect with local buyers and sellers through
+        AMI HUB.
       </p>
-    </div>
 
-    <div class="achievements-grid">
-      <div class="achievement-card customers-card">
-        <div class="achievement-glow"></div>
-        <div class="achievement-topbar"></div>
+    </article>
 
-        <div class="achievement-meta">
-          <span class="achievement-index">01</span>
-          <span class="achievement-chip">Live Growth</span>
-        </div>
+    <!-- REPAIRS -->
 
-        <div class="achievement-icon-wrap">
-          <div class="achievement-icon">👥</div>
-        </div>
+    <article class="ami-discover-item">
 
-        <h3 class="achievement-number">{{ animatedCustomersCount }}+</h3>
-        <p class="achievement-title">Happy Customers</p>
-        <span class="achievement-desc">Growing trust every day</span>
-      </div>
+      <i class="fas fa-tools"></i>
 
-      <div class="achievement-card highlight-card products-card">
-        <div class="achievement-glow"></div>
-        <div class="achievement-topbar"></div>
+      <h3>Repairs & Services</h3>
 
-        <div class="achievement-meta">
-          <span class="achievement-index">02</span>
-          <span class="achievement-chip">Top Demand</span>
-        </div>
+      <p>
+        Find local professionals for electrical work,
+        plumbing, appliance repairs, installation and
+        maintenance services.
+      </p>
 
-        <div class="achievement-icon-wrap">
-          <div class="achievement-icon">📦</div>
-        </div>
+    </article>
 
-        <h3 class="achievement-number">{{ animatedProductsCount }}+</h3>
-        <p class="achievement-title">Products Sold</p>
-        <span class="achievement-desc">High demand across categories</span>
-      </div>
+    <!-- CAREERS -->
 
-      <div class="achievement-card services-card">
-        <div class="achievement-glow"></div>
-        <div class="achievement-topbar"></div>
+    <article class="ami-discover-item">
 
-        <div class="achievement-meta">
-          <span class="achievement-index">03</span>
-          <span class="achievement-chip">Reliable Service</span>
-        </div>
+      <i class="fas fa-briefcase"></i>
 
-        <div class="achievement-icon-wrap">
-          <div class="achievement-icon">🛠️</div>
-        </div>
+      <h3>Jobs & Careers</h3>
 
-        <h3 class="achievement-number">{{ animatedServicesCount }}+</h3>
-        <p class="achievement-title">Services Completed</p>
-        <span class="achievement-desc">Reliable service delivery</span>
-      </div>
+      <p>
+        Explore employment opportunities across various
+        industries and connect directly with employers
+        in your preferred location.
+      </p>
 
-      <div class="achievement-card sellers-card">
-        <div class="achievement-glow"></div>
-        <div class="achievement-topbar"></div>
+    </article>
 
-        <div class="achievement-meta">
-          <span class="achievement-index">04</span>
-          <span class="achievement-chip">Verified Network</span>
-        </div>
+    <!-- AUTOMOBILES -->
 
-        <div class="achievement-icon-wrap">
-          <div class="achievement-icon">🏪</div>
-        </div>
+    <article class="ami-discover-item">
 
-        <h3 class="achievement-number">{{ animatedSellersCount }}+</h3>
-        <p class="achievement-title">Trusted Sellers</p>
-        <span class="achievement-desc">Verified business growth</span>
-      </div>
-    </div>
-   </div>
-  </section>
+      <i class="fas fa-car"></i>
 
+      <h3>Automobiles</h3>
+
+      <p>
+        Discover driving schools, car accessories,
+        vehicle repair shops, automobile dealers
+        and maintenance services.
+      </p>
+
+    </article>
+
+    <!-- BEAUTY -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-cut"></i>
+
+      <h3>Beauty & Wellness</h3>
+
+      <p>
+        Explore beauty parlours, salons, spas,
+        bridal makeup artists and professional
+        personal care services.
+      </p>
+
+    </article>
+
+    <!-- HOME AND LIVING -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-home"></i>
+
+      <h3>Home & Living</h3>
+
+      <p>
+        Discover furniture, home décor, interior designers
+        and household service providers for your living
+        and working spaces.
+      </p>
+
+    </article>
+
+    <!-- EDUCATION -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-graduation-cap"></i>
+
+      <h3>Education & Training</h3>
+
+      <p>
+        Find educational institutions, coaching centres,
+        professional training institutes and skill
+        development opportunities.
+      </p>
+
+    </article>
+
+    <!-- FITNESS -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-heartbeat"></i>
+
+      <h3>Health & Fitness</h3>
+
+      <p>
+        Explore gyms, fitness centres, wellness businesses
+        and healthcare service listings to support
+        your everyday lifestyle.
+      </p>
+
+    </article>
+
+    <!-- TRANSPORT -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-truck"></i>
+
+      <h3>Transport & Logistics</h3>
+
+      <p>
+        Connect with packers and movers, transportation
+        businesses and logistics service providers
+        for your relocation needs.
+      </p>
+
+    </article>
+
+    <!-- IT SERVICES -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-laptop-code"></i>
+
+      <h3>IT & Digital Services</h3>
+
+      <p>
+        Explore website development, custom software,
+        CRM solutions, e-commerce websites, graphic
+        design, SEO and digital marketing services.
+      </p>
+
+    </article>
+
+    <!-- EVENTS -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-calendar-alt"></i>
+
+      <h3>Event Management</h3>
+
+      <p>
+        Find event organizers, photographers, decorators,
+        catering businesses and professionals for
+        weddings and special celebrations.
+      </p>
+
+    </article>
+
+    <!-- ADVERTISING -->
+
+    <article class="ami-discover-item">
+
+      <i class="fas fa-bullhorn"></i>
+
+      <h3>Business Advertising</h3>
+
+      <p>
+        Promote your business, publish advertisements,
+        showcase your products and services, and
+        reach potential customers through AMI HUB.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>

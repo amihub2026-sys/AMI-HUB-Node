@@ -6008,3 +6008,847 @@ app-categories{
   }
 
 }
+/* =========================================
+   AMI HUB GROWTH & BUSINESS SOLUTIONS
+========================================= */
+
+.ami-growth-section {
+  --ag-blue: #10366a;
+  --ag-primary: #175cb5;
+  --ag-text: #172033;
+  --ag-muted: #64748b;
+  --ag-border: #e0e7ef;
+
+  width: calc(100% - 40px);
+  max-width: 1500px;
+
+  margin: 35px auto;
+  padding: 35px 30px;
+
+  background: #f5f8fc;
+
+  border: 1px solid #e4ebf5;
+  border-radius: 14px;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.ami-growth-heading {
+  max-width: 850px;
+
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.ami-growth-tag {
+  display: inline-block;
+
+  margin-bottom: 10px;
+
+  color: var(--ag-primary);
+
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+}
+
+.ami-growth-heading h2 {
+  margin: 0 0 10px;
+
+  color: var(--ag-blue);
+
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+}
+
+.ami-growth-heading p {
+  margin: 0;
+
+  color: var(--ag-muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ACHIEVEMENTS GRID
+========================================= */
+
+.ami-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.ami-stat-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  padding: 25px 15px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--ag-border);
+  border-radius: 12px;
+
+  text-align: center;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ami-stat-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #b4cbed;
+
+  box-shadow:
+    0 8px 25px rgba(16, 54, 106, 0.08);
+}
+
+/* =========================================
+   STAT ICONS
+========================================= */
+
+.ami-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  margin-bottom: 14px;
+
+  background: #eaf2ff;
+  color: #175cb5;
+
+  border-radius: 12px;
+
+  font-size: 25px;
+}
+
+.stat-customers .ami-stat-icon {
+  background: #eaf2ff;
+  color: #175cb5;
+}
+
+.stat-products .ami-stat-icon {
+  background: #e9f7ef;
+  color: #168348;
+}
+
+.stat-services .ami-stat-icon {
+  background: #fff4e3;
+  color: #d97706;
+}
+
+.stat-sellers .ami-stat-icon {
+  background: #f0ebff;
+  color: #6941c6;
+}
+
+/* =========================================
+   STAT NUMBERS
+========================================= */
+
+.ami-stat-card h3 {
+  margin: 0 0 7px;
+
+  color: var(--ag-blue);
+
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ami-stat-card h4 {
+  margin: 0 0 7px;
+
+  color: var(--ag-text);
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ami-stat-card p {
+  margin: 0;
+
+  color: var(--ag-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BUSINESS SOLUTIONS SECTION
+========================================= */
+
+.ami-solutions {
+  margin-top: 30px;
+  padding-top: 30px;
+
+  border-top: 1px solid #dce5f0;
+}
+
+.ami-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+/* =========================================
+   COMPANY SERVICE CARDS
+========================================= */
+
+.ami-solution-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: 22px 18px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--ag-border);
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ami-solution-card::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 3px;
+
+  background: #175cb5;
+
+  transition: width 0.3s ease;
+}
+
+.ami-solution-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #b4cbed;
+
+  box-shadow:
+    0 8px 25px rgba(16, 54, 106, 0.08);
+}
+
+.ami-solution-card:hover::before {
+  width: 100%;
+}
+/* =========================================
+   DISCOVER EVERYDAY SERVICES
+========================================= */
+
+.whole .ami-discover {
+  width: calc(100% - 40px);
+  max-width: 1500px;
+
+  margin: 30px auto;
+  padding: 25px 0;
+
+  background: #ffffff;
+
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.ami-discover-header {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.ami-discover-header h2 {
+  margin: 0 0 12px;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #10366a;
+}
+
+.ami-discover-header p {
+  margin: 0;
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  color: #64748b;
+}
+
+/* =========================================
+   FOUR COLUMN SERVICE GRID
+========================================= */
+
+.ami-discover-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 28px 25px;
+
+  width: 100%;
+}
+
+/* =========================================
+   INDIVIDUAL SERVICE ITEM
+========================================= */
+
+.ami-discover-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+/* ICON */
+
+.ami-discover-item > i {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 22px;
+
+  color: #175cb5;
+}
+
+/* SERVICE TITLE */
+
+.ami-discover-item h3 {
+  display: block;
+
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+
+  color: #172033;
+}
+
+/* SERVICE DESCRIPTION */
+
+.ami-discover-item p {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+
+  color: #64748b;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .whole .ami-discover {
+    width: calc(100% - 32px);
+    padding: 22px 0;
+  }
+
+  .ami-discover-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+
+  .ami-discover-header h2 {
+    font-size: 22px;
+  }
+
+  .ami-discover-item h3 {
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .whole .ami-discover {
+    width: calc(100% - 20px);
+    max-width: 100%;
+
+    margin: 20px auto;
+    padding: 18px 3px;
+  }
+
+  .ami-discover-header {
+    margin-bottom: 20px;
+  }
+
+  .ami-discover-header h2 {
+    font-size: 19px;
+    line-height: 1.4;
+
+    margin-bottom: 8px;
+  }
+
+  .ami-discover-header p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .ami-discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 14px;
+  }
+
+  .ami-discover-item > i {
+    font-size: 19px;
+    margin-bottom: 7px;
+  }
+
+  .ami-discover-item h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .ami-discover-item p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .ami-discover-grid {
+    gap: 18px 10px;
+  }
+
+  .ami-discover-item h3 {
+    font-size: 13px;
+  }
+
+  .ami-discover-item p {
+    font-size: 11px;
+  }
+
+}
+/* DISCOVER SERVICES - SIDE PADDING FIX */
+
+.whole .ami-discover {
+  padding: 28px 25px !important;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .whole .ami-discover {
+    padding: 22px 20px !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .whole .ami-discover {
+    padding: 18px 14px !important;
+  }
+}
+/* =========================================
+   SIMPLE PROFESSIONAL BOOST BANNER
+========================================= */
+
+.whole .boost-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: calc(100% - 40px) !important;
+  max-width: 1500px !important;
+
+  margin: 20px auto !important;
+  padding: 22px 26px !important;
+
+  gap: 20px;
+
+  background: #123563 !important;
+  color: #ffffff !important;
+
+  border: none !important;
+  border-radius: 9px !important;
+
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Remove old decorative effects */
+
+.boost-banner::before,
+.boost-banner::after {
+  display: none !important;
+}
+
+/* CONTENT */
+
+.boost-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.whole .boost-banner h3 {
+  margin: 0 0 7px !important;
+
+  font-size: 22px !important;
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #ffffff !important;
+}
+
+.whole .boost-banner p {
+  margin: 0 !important;
+
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: #c0d3ed !important;
+}
+
+/* BUTTON */
+
+.whole .boost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  gap: 9px;
+
+  margin: 0 !important;
+  padding: 12px 18px !important;
+
+  background: #ffffff !important;
+  color: #123563 !important;
+
+  border: none;
+  border-radius: 8px !important;
+
+  font-size: 14px !important;
+  font-weight: 700;
+
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+
+  box-shadow: none !important;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.whole .boost-btn:hover {
+  background: #e5efff !important;
+  transform: none !important;
+}
+
+.boost-btn i {
+  font-size: 12px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .whole .boost-banner {
+    width: calc(100% - 20px) !important;
+
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    padding: 15px 12px !important;
+    margin: 15px auto !important;
+
+    gap: 10px !important;
+    border-radius: 8px !important;
+  }
+
+  .whole .boost-banner h3 {
+    font-size: 15px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .whole .boost-banner p {
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  .whole .boost-btn {
+    width: auto !important;
+    padding: 9px 10px !important;
+
+    font-size: 11px !important;
+    border-radius: 6px !important;
+
+    gap: 5px;
+  }
+
+  .boost-btn i {
+    font-size: 10px;
+  }
+
+}
+/* =========================================
+   SIMPLE PROFESSIONAL BOOST BANNER
+========================================= */
+
+.whole .boost-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+
+  width: calc(100% - 40px) !important;
+  max-width: 1500px !important;
+
+  margin: 18px auto !important;
+  padding: 14px 20px !important;
+
+  gap: 15px !important;
+
+  background: #eaf1fc !important;
+  border: none !important;
+  border-radius: 9px !important;
+
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Remove previous decorative effects */
+
+.boost-banner::before,
+.boost-banner::after {
+  display: none !important;
+}
+
+/* LEFT CONTENT */
+
+.whole .boost-left {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 12px !important;
+}
+
+/* ROCKET ICON */
+
+.whole .boost-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+
+  background: transparent !important;
+  color: #175cb5 !important;
+
+  font-size: 27px !important;
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* TEXT CONTENT */
+
+.boost-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.whole .boost-banner h3 {
+  margin: 0 0 5px !important;
+
+  color: #10366a !important;
+
+  font-size: 19px !important;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.whole .boost-banner p {
+  margin: 0 !important;
+
+  color: #526d91 !important;
+
+  font-size: 13px !important;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* UPGRADE BUTTON */
+
+.whole .boost-btn {
+  flex-shrink: 0;
+
+  width: auto !important;
+  margin: 0 !important;
+  padding: 11px 18px !important;
+
+  background: #0737a8 !important;
+  color: #ffffff !important;
+
+  border: none !important;
+  border-radius: 7px !important;
+
+  font-size: 12px !important;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0;
+  white-space: nowrap;
+
+  box-shadow: none !important;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.whole .boost-btn:hover {
+  background: #092b7a !important;
+  transform: none !important;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+  .whole .boost-banner {
+    width: calc(100% - 20px) !important;
+
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+
+    padding: 12px 10px !important;
+    margin: 12px auto !important;
+
+    gap: 8px !important;
+    border-radius: 7px !important;
+  }
+
+  .whole .boost-left {
+    flex: 1 1 0 !important;
+    width: auto !important;
+
+    gap: 7px !important;
+  }
+
+  .whole .boost-icon {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+
+    font-size: 19px !important;
+  }
+
+  .whole .boost-banner h3 {
+    font-size: 13px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .whole .boost-banner p {
+    font-size: 10px !important;
+    line-height: 1.5;
+  }
+
+  .whole .boost-btn {
+    padding: 9px 10px !important;
+    font-size: 10px !important;
+
+    border-radius: 6px !important;
+  }
+
+}
+/* DESKTOP BOOST BANNER WIDTH FIX */
+
+@media screen and (min-width: 1025px) {
+
+    .whole .boost-banner {
+        width: 100% !important;
+        max-width: 1180px !important;
+
+        margin: 20px auto !important;
+
+        border-radius: 6px !important;
+    }
+
+}

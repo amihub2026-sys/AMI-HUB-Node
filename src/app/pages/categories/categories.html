@@ -1,10 +1,16 @@
 <!-- CATEGORY SLIDER -->
+
 <section class="categories-section">
 
-  <div class="category-slider-wrapper">
+  <div
+    class="category-slider-wrapper"
+    [class.has-overflow]="totalCategoryPages() > 1"
+  >
 
     <!-- LEFT ARROW -->
+
     <button
+      *ngIf="canSlideLeft()"
       type="button"
       class="category-arrow left-arrow"
       (click)="slideCategories('left')"
@@ -13,34 +19,52 @@
       <i class="fas fa-chevron-left"></i>
     </button>
 
-    <!-- CATEGORY ROW -->
+
+    <!-- CATEGORY GRID -->
+
     <div
       class="flipkart-category-row"
       #categorySlider
       *ngIf="browseCategories().length > 0"
+      [style.--category-columns]="categoriesPerRow()"
+      (touchstart)="onCategoryTouchStart($event)"
+      (touchend)="onCategoryTouchEnd($event)"
+      (touchcancel)="onCategoryTouchCancel()"
     >
+
       <button
         type="button"
         class="flipkart-category-item"
-        *ngFor="let cat of browseCategories()"
+        *ngFor="let cat of visibleCategoryPage()"
         (click)="openCategory(cat)"
       >
+
         <div class="flipkart-category-icon">
+
           <img
             [src]="getCategoryImage(cat)"
             [alt]="cat.categoryname"
             loading="lazy"
+            (error)="onCategoryImageError($event)"
           >
+
         </div>
 
         <span class="flipkart-category-label">
+
           {{ cat.categoryname }}
+
         </span>
+
       </button>
+
     </div>
 
+
     <!-- RIGHT ARROW -->
+
     <button
+      *ngIf="canSlideRight()"
       type="button"
       class="category-arrow right-arrow"
       (click)="slideCategories('right')"

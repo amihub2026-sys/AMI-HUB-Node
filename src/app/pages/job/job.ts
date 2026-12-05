@@ -8,9 +8,7 @@ import {
 } from '@angular/core';
 
 import {
-  HttpClient,
-  HttpHeaders,
-  HttpParams
+  HttpClient
 } from '@angular/common/http';
 
 import {
@@ -36,8 +34,8 @@ import { SearchResults } from '../search-results/search-results';
 })
 export class Job implements OnInit {
 
-  private readonly jobsApiUrl =
-    `${environment.apiUrl}/posts`;
+private readonly jobsApiUrl =
+  `${environment.apiUrl}/jobs`;
 
   showJobList = true;
   showJobForm = false;
@@ -94,73 +92,53 @@ export class Job implements OnInit {
     }
   }
 
-  private getAuthHeaders(): HttpHeaders {
 
-    const token =
-      localStorage.getItem('token');
 
-    return new HttpHeaders({
-      Authorization:
-        token ? `Bearer ${token}` : ''
-    });
+ async loadJobs(): Promise<void> {
+
+  this.isLoading = true;
+
+  try {
+
+    const response: any =
+      await this.http
+        .get<any>(this.jobsApiUrl)
+        .toPromise();
+
+    const rawJobs =
+      Array.isArray(response?.data)
+        ? response.data
+        : [];
+
+    this.jobs = rawJobs.map(
+      (job: any) => this.mapJob(job)
+    );
+
+    console.log(
+      'MONGO JOBS LOADED:',
+      this.jobs
+    );
+
+    this.currentPage = 1;
+
+  } catch (error) {
+
+    console.error(
+      'Load Mongo jobs error:',
+      error
+    );
+
+    this.jobs = [];
+
+  } finally {
+
+    this.isLoading = false;
+
+    this.cdr.detectChanges();
+
   }
 
-  async loadJobs(): Promise<void> {
-
-    this.isLoading = true;
-
-    try {
-
-      const params =
-        new HttpParams()
-          .set('listingType', 'job');
-
-      const response: any =
-        await this.http
-          .get<any>(
-            this.jobsApiUrl,
-            {
-              params,
-              headers: this.getAuthHeaders()
-            }
-          )
-          .toPromise();
-
-      const rawJobs =
-        Array.isArray(response)
-          ? response
-          : Array.isArray(response?.data)
-          ? response.data
-          : Array.isArray(response?.posts)
-          ? response.posts
-          : Array.isArray(response?.data?.posts)
-          ? response.data.posts
-          : [];
-
-      this.jobs =
-        rawJobs.map(
-          (job: any) =>
-            this.mapJob(job)
-        );
-
-      this.currentPage = 1;
-
-    } catch (error) {
-
-      console.error(
-        'Load Mongo jobs error:',
-        error
-      );
-
-      this.jobs = [];
-
-    } finally {
-
-      this.isLoading = false;
-      this.cdr.detectChanges();
-    }
-  }
-
+}
   async loadJobDetails(
     id: string
   ): Promise<void> {
@@ -169,15 +147,12 @@ export class Job implements OnInit {
 
     try {
 
-      const response: any =
-        await this.http
-          .get<any>(
-            `${this.jobsApiUrl}/${id}`,
-            {
-              headers: this.getAuthHeaders()
-            }
-          )
-          .toPromise();
+     const response: any =
+  await this.http
+    .get<any>(
+      `${this.jobsApiUrl}/${id}`
+    )
+    .toPromise();
 
       const rawJob =
         response?.data ||
@@ -203,103 +178,86 @@ export class Job implements OnInit {
     }
   }
 
-  private mapJob(job: any): any {
+ private mapJob(job: any): any {
 
-    const customFields =
-      job?.customFields || {};
+  return {
 
-    const phone =
-      job?.contact?.mobile ||
-      job?.contact?.whatsapp ||
-      '';
+    ...job,
 
-    const whatsapp =
-      job?.contact?.whatsapp ||
-      job?.contact?.mobile ||
-      '';
+    id: String(
+      job?._id ||
+      job?.id ||
+      ''
+    ),
 
-    const location =
-      [
-        job?.location?.address,
-        job?.location?.city,
-        job?.location?.state
-      ]
-        .filter(Boolean)
-        .join(', ') ||
-      'Location not available';
+    job_title:
+      job?.job_title ||
+      'Untitled Job',
 
-    return {
-      ...job,
+    title:
+      job?.job_title ||
+      'Untitled Job',
 
-      id: String(
-        job?._id ||
-        job?.id ||
-        ''
-      ),
+    company_name:
+      job?.company_name ||
+      'Company',
 
-      job_title:
-        job?.title ||
-        'Untitled Job',
+    location:
+      job?.location ||
+      'Location not available',
 
-      title:
-        job?.title ||
-        'Untitled Job',
+    salary:
+      job?.salary ||
+      'Not specified',
 
-      company_name:
-        customFields?.companyName ||
-        customFields?.company_name ||
-        job?.sellerId?.fullName ||
-        'Company',
+    job_type:
+      job?.job_type ||
+      'Full Time',
 
-      location,
+    work_mode:
+      job?.work_mode ||
+      'Not specified',
 
-      salary:
-        customFields?.salary ||
-        job?.price ||
-        'Not specified',
+    experience:
+      job?.experience ||
+      'Not specified',
 
-      job_type:
-        customFields?.jobType ||
-        customFields?.job_type ||
-        'Full Time',
+    vacancies:
+      job?.vacancies ??
+      'Not specified',
 
-      work_mode:
-        customFields?.workMode ||
-        customFields?.work_mode ||
-        'Not specified',
+    skills:
+      job?.skills ||
+      'Not specified',
 
-      experience:
-        customFields?.experience ||
-        'Not specified',
+    description:
+      job?.description ||
+      '',
 
-      vacancies:
-        customFields?.vacancies ||
-        'Not specified',
+    contactEmail:
+      job?.contact_email ||
+      '',
 
-      skills:
-        customFields?.skills ||
-        'Not specified',
+    contact_email:
+      job?.contact_email ||
+      '',
 
-      description:
-        job?.description ||
-        '',
+    phone:
+      job?.contact_phone ||
+      '',
 
-      contactEmail:
-        job?.contact?.email ||
-        job?.sellerId?.email ||
-        '',
+    contact_phone:
+      job?.contact_phone ||
+      '',
 
-      phone,
+    created_at:
+      job?.createdAt ||
+      job?.created_at ||
+      null
 
-      contact_phone:
-        whatsapp,
+  };
 
-      created_at:
-        job?.createdAt ||
-        job?.created_at ||
-        null
-    };
-  }
+}
 
   filteredJobs(): any[] {
 
@@ -424,19 +382,21 @@ export class Job implements OnInit {
       input.files[0];
   }
 
-  getWhatsAppUrl(job: any): string {
+getWhatsAppUrl(job: any): string {
 
-    const phone =
-      String(
-        job?.contact_phone ||
-        ''
-      ).replace(/\D/g, '');
+  let phone = String(
+    job?.contact_phone || ''
+  ).replace(/\D/g, '');
 
-    return phone
-      ? `https://wa.me/${phone}`
-      : '#';
+  if (phone.length === 10) {
+    phone = '91' + phone;
   }
 
+  return phone
+    ? `https://wa.me/${phone}`
+    : '#';
+
+}
   getCallUrl(job: any): string {
 
     const phone =

@@ -398,7 +398,7 @@
 
   <a
     class="whatsapp-btn"
-    [href]="'https://wa.me/91' + selectedJob?.contact_phone"
+   [href]="getWhatsAppUrl(selectedJob)"
     target="_blank"
     aria-label="WhatsApp"
   >
@@ -407,7 +407,7 @@
 
   <a
     class="call-btn"
-    [href]="'tel:' + selectedJob?.contact_phone"
+ [href]="getCallUrl(selectedJob)"
     aria-label="Call"
   >
     <i class="fas fa-phone"></i>

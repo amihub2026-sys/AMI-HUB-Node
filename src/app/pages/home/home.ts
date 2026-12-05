@@ -664,122 +664,101 @@ export class Home implements
   }
 
 
-  // ============================================
-  // LOAD LATEST JOBS
-  // ============================================
 
-  async loadLatestJobs(): Promise<void> {
 
-    try {
+// ============================================
+// LOAD LATEST JOBS
+// ============================================
 
-      const result: any =
-        await this.api
-          .get('/posts?listingType=job')
-          .toPromise();
+async loadLatestJobs(): Promise<void> {
 
-      if (this.destroyed) return;
+  try {
 
-      const jobs =
-        result?.data || [];
+    const result: any =
+      await this.api
+        .get('/jobs')
+        .toPromise();
 
-      this.latestJobs =
-        jobs.slice(0, 5).map((job: any) => ({
+    if (this.destroyed) return;
 
-          ...job,
+    const jobs =
+      Array.isArray(result?.data)
+        ? result.data
+        : [];
 
-          id: String(
-            job._id ||
-            job.id ||
-            ''
-          ),
+    this.latestJobs = jobs.slice(0, 5).map(
+      (job: any) => ({
 
-          job_title:
+        ...job,
 
-            job.job_title ||
+        id: String(
+          job._id ||
+          job.id ||
+          ''
+        ),
 
-            job.title ||
+        job_title:
+          job.job_title || '',
 
-            '',
+        company_name:
+          job.company_name || '',
 
-          company_name:
+        location:
+          job.location || '',
 
-            job.company_name ||
+        salary:
+          job.salary || '',
 
-            job.contactname ||
+        contact_email:
+          job.contact_email || '',
 
-            job.sellerId?.fullName ||
+        contact_phone:
+          job.contact_phone || '',
 
-            '',
+        job_type:
+          job.job_type || '',
 
-          location:
+        work_mode:
+          job.work_mode || '',
 
-            job.full_address ||
+        experience:
+          job.experience || '',
 
-            job.location?.address ||
+        vacancies:
+          job.vacancies || 1,
 
-            job.location ||
+        skills:
+          job.skills || '',
 
-            job.address ||
+        description:
+          job.description || ''
 
-            '',
+      })
+    );
 
-          salary:
+    console.log(
+      'LATEST JOBS LOADED:',
+      this.latestJobs
+    );
 
-            job.salary ||
+    this.cdr.detectChanges();
 
-            job.price ||
+  } catch (error) {
 
-            0,
+    if (this.destroyed) return;
 
-          contact_email:
+    console.error(
+      'Latest jobs error:',
+      error
+    );
 
-            job.contact_email ||
+    this.latestJobs = [];
 
-            job.contactemail ||
-
-            job.sellerId?.email ||
-
-            '',
-
-          contact_phone:
-
-            job.contact_phone ||
-
-            job.contactphone ||
-
-            job.sellerId?.mobile ||
-
-            '',
-
-          job_type:
-
-            job.job_type ||
-
-            job.conditiontype ||
-
-            'job',
-
-          work_mode:
-
-            job.work_mode || ''
-
-        }));
-
-      this.cdr.detectChanges();
-
-    } catch (error) {
-
-      console.error(
-        'Latest jobs error:',
-        error
-      );
-
-      this.latestJobs = [];
-
-    }
+    this.cdr.detectChanges();
 
   }
 
+}
 
   // ============================================
   // OPEN JOB DETAILS
