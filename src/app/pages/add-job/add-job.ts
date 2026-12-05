@@ -27,8 +27,8 @@ import { environment } from '../../../environments/environment';
 })
 export class AddJob {
 
-  private readonly postsApiUrl =
-    `${environment.apiUrl}/posts`;
+  private readonly jobsApiUrl =
+  `${environment.apiUrl}/jobs`;
 
   isSubmitting = false;
 
@@ -63,131 +63,143 @@ export class AddJob {
     });
   }
 
-  async submitJob(): Promise<void> {
+async submitJob(): Promise<void> {
 
-    if (this.isSubmitting) {
-      return;
-    }
-
-    if (
-      !this.job.title.trim() ||
-      !this.job.company.trim() ||
-      !this.job.contactPhone.trim()
-    ) {
-      alert(
-        'Please enter Job Title, Company Name and Contact Phone.'
-      );
-
-      return;
-    }
-
-    this.isSubmitting = true;
-
-    const payload = {
-
-      listingType: 'job',
-
-      title:
-        this.job.title.trim(),
-
-      description:
-        this.job.description.trim(),
-
-      price:
-        this.job.salary.trim(),
-
-      customFields: {
-
-        companyName:
-          this.job.company.trim(),
-
-        jobType:
-          this.job.jobType,
-
-        workMode:
-          this.job.workMode,
-
-        salary:
-          this.job.salary.trim(),
-
-        experience:
-          this.job.experience.trim(),
-
-        vacancies:
-          this.job.vacancies,
-
-        skills:
-          this.job.skills.trim()
-      },
-
-      location: {
-
-        address:
-          this.job.location.trim(),
-
-        city:
-          this.job.location.trim()
-      },
-
-      contact: {
-
-        email:
-          this.job.contactEmail.trim(),
-
-        mobile:
-          this.job.contactPhone.trim(),
-
-        whatsapp:
-          this.job.contactPhone.trim()
-      }
-    };
-
-    try {
-
-      const response =
-        await this.http
-          .post(
-            this.postsApiUrl,
-            payload,
-            {
-              headers:
-                this.getAuthHeaders()
-            }
-          )
-          .toPromise();
-
-      console.log(
-        'JOB CREATED:',
-        response
-      );
-
-      alert(
-        'Job vacancy added successfully!'
-      );
-
-      this.resetForm();
-
-      this.router.navigate(['/job']);
-
-    } catch (error: any) {
-
-      console.error(
-        'Mongo job insert error:',
-        error
-      );
-
-      const message =
-        error?.error?.message ||
-        error?.error?.error ||
-        'Job could not be added.';
-
-      alert(message);
-
-    } finally {
-
-      this.isSubmitting = false;
-    }
+  if (this.isSubmitting) {
+    return;
   }
+
+  // CHECK LOGIN
+
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    alert('Please login to post a job.');
+    return;
+  }
+
+  // REQUIRED FIELD VALIDATION
+
+  if (
+    !this.job.title.trim() ||
+    !this.job.company.trim() ||
+    !this.job.location.trim() ||
+    !this.job.jobType ||
+    !this.job.salary.trim() ||
+    !this.job.description.trim() ||
+    !this.job.contactPhone.trim()
+  ) {
+    alert('Please fill all required job details.');
+    return;
+  }
+
+  const vacancies = Number(this.job.vacancies || 1);
+
+  if (!Number.isInteger(vacancies) || vacancies < 1) {
+    alert('Please enter a valid number of vacancies.');
+    return;
+  }
+
+  this.isSubmitting = true;
+
+  // NEW JOB API PAYLOAD
+
+  const payload = {
+
+    job_title:
+      this.job.title.trim(),
+
+    company_name:
+      this.job.company.trim(),
+
+    location:
+      this.job.location.trim(),
+
+    job_type:
+      this.job.jobType,
+
+    work_mode:
+      this.job.workMode,
+
+    salary:
+      this.job.salary.trim(),
+
+    experience:
+      this.job.experience.trim(),
+
+    vacancies:
+      vacancies,
+
+    skills:
+      this.job.skills.trim(),
+
+    description:
+      this.job.description.trim(),
+
+    contact_email:
+      this.job.contactEmail.trim(),
+
+    contact_phone:
+      this.job.contactPhone.trim()
+
+  };
+
+  try {
+
+    const response = await this.http
+      .post<any>(
+        this.jobsApiUrl,
+        payload,
+        {
+          headers: this.getAuthHeaders()
+        }
+      )
+      .toPromise();
+
+    console.log(
+      'JOB CREATED:',
+      response
+    );
+
+    if (!response?.success) {
+
+      alert(
+        response?.message ||
+        'Job could not be added.'
+      );
+
+      return;
+    }
+
+    alert(
+      'Job vacancy added successfully!'
+    );
+
+    this.resetForm();
+
+    this.router.navigate(['/job']);
+
+  } catch (error: any) {
+
+    console.error(
+      'Mongo job insert error:',
+      error
+    );
+
+    const message =
+      error?.error?.message ||
+      error?.error?.error ||
+      'Job could not be added.';
+
+    alert(message);
+
+  } finally {
+
+    this.isSubmitting = false;
+
+  }
+
+}
 
   private resetForm(): void {
 
