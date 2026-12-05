@@ -6852,3 +6852,86 @@ app-categories{
     }
 
 }
+/* =========================================
+   ACHIEVEMENT SECTION - MOBILE FIX ONLY
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .whole .ami-growth-section {
+        width: calc(100% - 20px) !important;
+        max-width: 100% !important;
+        margin: 20px auto !important;
+        padding: 20px 12px !important;
+        box-sizing: border-box;
+    }
+
+    .whole .ami-stats-grid {
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        grid-template-rows: auto !important;
+        grid-auto-flow: row !important;
+
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .whole .ami-stat-card {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+
+        height: auto !important;
+        margin: 0 !important;
+        padding: 18px 8px !important;
+
+        border-radius: 10px !important;
+        box-sizing: border-box;
+
+        text-align: center !important;
+    }
+
+    .whole .ami-stat-icon {
+        width: 44px !important;
+        height: 44px !important;
+
+        font-size: 22px !important;
+        margin: 0 auto 12px !important;
+    }
+
+    .whole .ami-stat-card h3 {
+        font-size: 26px !important;
+        line-height: 1.2 !important;
+        margin: 0 0 8px !important;
+        white-space: nowrap !important;
+    }
+
+    .whole .ami-stat-card h4 {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+        margin: 0 0 6px !important;
+    }
+
+    .whole .ami-stat-card p {
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .whole .ami-growth-heading h2 {
+        font-size: 22px !important;
+        line-height: 1.4 !important;
+    }
+
+    .whole .ami-growth-heading p {
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+
+}
